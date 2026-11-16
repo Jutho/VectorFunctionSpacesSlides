@@ -2,54 +2,80 @@
 title: "Hoofdstuk 9 - Fourieranalyse en distributies"
 order: 9
 author: "Jutho Haegeman"
-date: "12/02/2025"
+date: "11/17/2026"
 ---
 
 ## Doel van dit hoofdstuk
 
-
 {{< include _macros.qmd >}}
 
 * Fouriertransformaties
-  * voornaamste eigenschappen
+  * Voornaamste eigenschappen
   * Fouriertransformatie als unitaire transformatie $L^2(\bbR) \to L^2(\bbR)$
-  * toepassing: Gaussische distributies en centrale limietstelling
-
+  * Toepassing: Gaussische distributies en centrale limietstelling
 * Theorie van distributies en testfuncties
-  * Reguliere en singuliere distributies = Dirac delta
-  * Distributionele afgeleiden en limieten
-  * Diracrijen
-  * Andere voorbeelden: Cauchy-hoofdwaarde
-  * Distributies en Fouriertransformaties
+  * Reguliere en singuliere distributies, Dirac delta
+  * Bewerkingen: distributionele afgeleide, Cauchy-hoofdwaarde
+  * Limieten en reeksen: Sokhotski-Plemelj, Dirac-rijen, Dirac's kam
+  * Getemperde distributies en hun Fouriertransformatie, Poisson-sommatieformule
+  * Convoluties van distributies en impulsrespons
 
 ## Doel van dit hoofdstuk
 
 * Verband tussen verschillende types Fouriertransformaties
-  * Discrete-tijd-Fouriertransformatie
-  * Nyquist sampling theorema
-  * Fouriertransformaties en translatie-invariante operatoren
+  * DFT, Fourierreeks, Fouriertransformatie en discrete-tijd-Fouriertransformatie
+  * Sampling: Shannon-Nyquisttheorema, aliasing en moirépatronen
+* Translaties en homogeniteit (niet te kennen)
+  * Fouriertransformaties diagonaliseren translatie-invariante operatoren
+
+# Terugblik: H5, H7 en H8
+
+wat we nodig hebben
+
+## Terugblik: Lebesgue-ruimten en operatoren op functies (H8)
+
+* **Lebesgue-ruimte** $L^p(I)$: $\int_I \abs{f(x)}^p\,\drm x < \infty$ [(Def 8.3, 8.4)]{style="color: grey; font-size: 80%"}
+  * Functies die "bijna overal" gelijk zijn (enkel verschillen op een verzameling met maat nul) worden geïdentificeerd: elementen van $L^p(I)$ zijn equivalentieklassen
+  * Banachruimte (Riesz-Fischer) [(St 8.5)]{style="color: grey; font-size: 80%"}
+  * $L^2(I)$: Hilbertruimte met $\inner{f}{g} = \int_I \overline{f(x)}\, g(x)\,\drm x$ [(Prop 8.6)]{style="color: grey; font-size: 80%"}
+* **Operatoren**: integraal-, vermenigvuldigings-, differentiaaloperatoren [(Def 8.17–8.19)]{style="color: grey; font-size: 80%"}
+  * Op $\bbR$: translatie $(\map{\tau}_a f)(x) = f(x-a)$ en herschaling $(\map{\sigma}_s f)(x) = f(s x)$ [(Def 8.20)]{style="color: grey; font-size: 80%"}
+
+## Terugblik: Fourierreeks (H5, H8)
+
+* **Fouriercoëfficiënten** van $f \in L^1([0,L])$, met $\abs{\widehat{f}_k} \leq \norm{f}_1/\sqrt{L}$ [(Prop 8.15)]{style="color: grey; font-size: 80%"}, en **Fourierreeks** [(Def 8.12)]{style="color: grey; font-size: 80%"}
+  $$\widehat{f}_k = \frac{1}{\sqrt{L}}\int_0^L f(x)\,\erm^{-\irm \frac{2\pi}{L} k x}\,\drm x, \qquad f(x) = \frac{1}{\sqrt{L}}\sum_{k\in\bbZ} \widehat{f}_k\,\erm^{+\irm\frac{2\pi}{L}k x}$$
+* **Riemann-Lebesgue**: $\lim_{k\to\pm\infty} \widehat{f}_k = 0$ [(Lemma 8.20)]{style="color: grey; font-size: 80%"}
+* $f \mapsto \widehat{f}$ is **unitair** van $L^2([0,L])$ naar $\ell^2(\bbZ)$ [(St 8.21)]{style="color: grey; font-size: 80%"}
+  * Plancherel $\norm{f}_2 = \norm{\widehat{f}}_2$ en Parseval $\inner{f}{g} = \inner{\widehat{f}}{\widehat{g}}$ [(Gev 5.24, Prop 5.25)]{style="color: grey; font-size: 80%"}
+  * Unitair: $\map{U}^\dagger\map{U} = \idmap$ en $\map{U}\map{U}^\dagger = \idmap$, dus $\map{U}^\dagger = \map{U}^{-1}$ [(Prop 5.32)]{style="color: grey; font-size: 80%"}
+* **Afgeleide**: $\widehat{f^{(p)}}_k = \left(\irm\frac{2\pi}{L}k\right)^p \widehat{f}_k$ [(Prop 8.22)]{style="color: grey; font-size: 80%"} $\rightarrow$ gladheid van $f$ $\leftrightarrow$ verval van $\widehat{f}_k$
+* **Convolutie**: $h = f \ast g \Rightarrow \widehat{h}_k = \sqrt{L}\,\widehat{f}_k\,\widehat{g}_k$ [(Prop 8.18)]{style="color: grey; font-size: 80%"}
+
+## Terugblik: functionalen en discrete Fouriertransformatie (H5, H7)
+
+* **Riesz**: elke begrensde lineaire functionaal is $\xi[w] = \inner{v_\xi}{w}$ [(St 5.27)]{style="color: grey; font-size: 80%"}
+  * Distributies: lineaire functionalen, maar niet noodzakelijk van deze vorm
+* **Discrete Fouriertransformatie**: unitair op $\bbC^n$ [(Def 7.4)]{style="color: grey; font-size: 80%"}
+  $$F_k = \frac{1}{\sqrt{n}} \sum_{j=0}^{n-1} f_j\, \erm^{-\irm 2\pi j k/n}$$
+  * Diagonaliseert **circulante** (translatie-invariante) matrices [(Def 7.5, Prop 7.2)]{style="color: grey; font-size: 80%"}
+* Vandaag: Fouriertransformatie op $\bbR$, en het verband tussen al deze transformaties
 
 # Fouriertransformaties
 
 ## Fouriertransformatie: motivatie {.scrollable}
 
 * Herhaling Fourierreeks: $f \in L^2(I)$ met $I = [-L/2,+L/2]$
-
   \begin{align*}
   &\widehat{f}_k = \inner{\varphi_k}{f} = \frac{1}{\sqrt{L}}\int_I f(x)\, \erm^{-\irm \frac{2\pi}{L} k x}\,\drm x\\
   & \qquad \iff \qquad f(x) = \sum_{k \in \bbZ} \widehat{f}_k \varphi_k = \frac{1}{\sqrt{L}} \sum_{k \in \bbZ} \widehat{f}_k \erm^{+\irm \frac{2\pi}{L} k x}
   \end{align*}
-
-* Limiet $L \to \infty$ ?
-
-  met $k/L \to \xi \in \bbR$ en $\widehat{f}_k \to \frac{1}{\sqrt{L}}  \widehat{f}(\xi)$:
-
+* Limiet $L \to \infty$? Met $k/L \to \xi \in \bbR$ en $\widehat{f}_k \to \frac{1}{\sqrt{L}}  \widehat{f}(\xi)$:
   \begin{align*}
   &\widehat{f}(\xi) = \int_{-L/2}^{+L/2} f(x)\, \erm^{-\irm 2\pi \xi x}\,\drm x \to \int_{-\infty}^{+\infty} f(x)\, \erm^{-\irm 2\pi \xi x}\,\drm x\\
-    &\qquad \iff \qquad f(x) = \sum_{k \in \bbZ} \frac{1}{L} \widehat{f}(k/L) \erm^{+\irm 2\pi (k/L) x} \to \int_{-\infty}^{+\infty} \widehat{f}(\xi) \erm^{+\irm 2\pi \xi x}\,\drm \xi.
+  &\qquad \iff \qquad f(x) = \sum_{k \in \bbZ} \frac{1}{L} \widehat{f}(k/L) \erm^{+\irm 2\pi (k/L) x} \to \int_{-\infty}^{+\infty} \widehat{f}(\xi) \erm^{+\irm 2\pi \xi x}\,\drm \xi
   \end{align*}
-
-  * niet rigoureus: geen orthonormale aftelbare basis meer
+  $\rightarrow$ Niet rigoureus: geen orthonormale aftelbare basis meer
 
 ## Fouriertransformatie: definitie en varianten
 
@@ -60,60 +86,42 @@ $$\boxed{\widehat{f}(\xi) = \int_{-\infty}^{+\infty} f(x)\erm^{-\irm 2\pi \xi x}
 
 ::: {.definitie nr="9.2"}
 **Inverse Fouriertransformatie**:
-$$\check{f}(x) = \int_{-\infty}^{+\infty} \widehat{f}(\xi)\erm^{+\irm 2\pi \xi x} \,\drm \xi$$
+$$\boxed{\check{f}(x) = \int_{-\infty}^{+\infty} \widehat{f}(\xi)\erm^{+\irm 2\pi \xi x} \,\drm \xi}$$
 :::
 
-* Relatie tussen $f(x)$ en $\check{f}(x)$? Zodadelijk
-
+* Relatie tussen $f(x)$ en $\check{f}(x)$? Zo dadelijk
 * $\lambda = \xi^{-1}$ golflengte
 
-## Fouriertransformatie: definitie en varianten {.scrollable}
+## Fouriertransformatie: definitie en varianten
 
-* Andere varianten:
+::: {.opmerking nr="9.6"}
+Tijd:
+$$\widetilde{f}(\omega) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} f(t) \erm^{+\irm \omega t}\,\drm t \quad\text{en}\quad \breve{f}(t) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} \widetilde{f}(\omega) \erm^{-\irm \omega t}\,\drm \omega$$
+$+\irm$ en $-\irm$ omgewisseld, met hoekfrequentie $\omega = 2 \pi \nu$ en periode $T = 1/\nu$
+:::
 
-  ::: {.opmerking nr="9.6"}
-  Tijd:
-  \begin{align*}
-  \widetilde{f}(\omega) &= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} f(t) \erm^{+\irm \omega t}\,\drm t\\
-  \text{en}\quad \breve{f}(t) &= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} \widetilde{f}(\omega) \erm^{-\irm \omega t}\,\drm \omega
-  \end{align*}
-
-  * $+\irm$ en $-\irm$ omgedraaid
-  * in termen van "hoekfrequentie" $\omega = 2 \pi \nu$ met $T = 1/\nu$ de periode
-  :::
-
-  ::: {.opmerking nr="9.7"}
-  Meerdimensionaal:
-  \begin{align*}
-  \widetilde{f}(\vec{k}) &= \frac{1}{(2\pi)^{d/2}} \int_{\bbR^d} f(\vec{x}) \erm^{-\irm \vec{k} \cdot \vec{x}}\,\drm^d \vec{x}\\
-  \text{en}\quad \breve{f}(\vec{x}) &= \frac{1}{(2\pi)^{d/2}} \int_{\bbR^d} \widetilde{f}(\vec{k}) \erm^{+\irm \vec{k}\cdot \vec{x}}\,\drm^d \vec{k}
-  \end{align*}
-
-  * $\vec{k}$ de golfvector
-  :::
+::: {.opmerking nr="9.7"}
+Meerdimensionaal:
+$$\widetilde{f}(\vec{k}) = \frac{1}{(2\pi)^{d/2}} \int_{\bbR^d} f(\vec{x}) \erm^{-\irm \vec{k} \cdot \vec{x}}\,\drm^d \vec{x} \quad\text{en}\quad \breve{f}(\vec{x}) = \frac{1}{(2\pi)^{d/2}} \int_{\bbR^d} \widetilde{f}(\vec{k}) \erm^{+\irm \vec{k}\cdot \vec{x}}\,\drm^d \vec{k}$$
+met $\vec{k}$ de golfvector
+:::
 
 ## Fouriertransformatie: voorbeelden
 
 ::: {.voorbeeld nr="9.1"}
 $f(x) = \exp(-a \abs{x})$ met een parameter $a > 0$:
-
 \begin{align*}
-  \widehat{f}(\xi) &= \int_{-\infty}^{+\infty} e^{-a \abs{x}} \erm^{-\irm 2\pi \xi x} \,\drm x = \int_0^{+\infty} \erm^{-(a + \irm 2\pi \xi) x}\,\drm x + \int_{-\infty}^{0} \erm^{+(a - \irm 2 \pi \xi) x}\,\drm x\nonumber\\
+  \widehat{f}(\xi) &= \int_{-\infty}^{+\infty} \erm^{-a \abs{x}} \erm^{-\irm 2\pi \xi x} \,\drm x = \int_0^{+\infty} \erm^{-(a + \irm 2\pi \xi) x}\,\drm x + \int_{-\infty}^{0} \erm^{+(a - \irm 2 \pi \xi) x}\,\drm x\\
   &= \frac{1}{a + \irm 2\pi \xi} + \frac{1}{a - \irm 2\pi \xi} = \frac{2a}{ a^2 + 4\pi^2 \xi^2}
 \end{align*}
 :::
 
-## Fouriertransformatie: voorbeelden {.scrollable}
+## Fouriertransformatie: voorbeelden
 
 ::: {.voorbeeld nr="9.2"}
 $f(x) = \exp(-a x^2)$ met een parameter $a > 0$:
-
-\begin{align*}
-  \widehat{f}(\xi) &= \int_{-\infty}^{+\infty} \erm^{-a x^2} \erm^{-\irm 2\pi \xi x} \,\drm x = \int_{-\infty}^{+\infty} \erm^{-a \left(x + \irm \frac{\pi \xi}{a}\right)^2 - \frac{\pi^2 \xi^2}{a} }\,\drm x = \sqrt{\frac{\pi}{a}} \erm^{-\frac{\pi^2 \xi^2}{a}}
-\end{align*}
-
+$$\widehat{f}(\xi) = \int_{-\infty}^{+\infty} \erm^{-a x^2} \erm^{-\irm 2\pi \xi x} \,\drm x = \int_{-\infty}^{+\infty} \erm^{-a \left(x + \irm \frac{\pi \xi}{a}\right)^2 - \frac{\pi^2 \xi^2}{a} }\,\drm x = \sqrt{\frac{\pi}{a}} \erm^{-\frac{\pi^2 \xi^2}{a}}$$
 gebruikmakend van
-
 \begin{align*}
   \frac{\drm\ }{\drm t} \int_{-\infty}^{+\infty} \erm^{-a (x + \irm t)^2}\,\drm x &= - \irm 2a \int_{-\infty}^{+\infty} (x + \irm t) \erm^{-a (x + \irm t)^2}\,\drm x \\
   &= \irm \int_{-\infty}^{+\infty} \frac{\drm\ }{\drm x} \erm^{-a (x + \irm t)^2}\,\drm x = \irm \left[\erm^{-a (x + \irm t)^2}\right]_{x=-\infty}^{x=+\infty} = 0
@@ -124,49 +132,62 @@ gebruikmakend van
 
 ::: {.voorbeeld nr="9.3"}
 $f(x) = H(a - \abs{x})$ met een parameter $a>0$ (boxfunctie)
-
 \begin{align*}
-  \widehat{f}(\xi) &= \int_{-\infty}^{+\infty} H(a-\abs{x}) \erm^{-\irm 2\pi \xi x} \,\drm x = \int_{-a}^{+a} \erm^{-\irm 2\pi \xi x}\,\drm x \nonumber\\
+  \widehat{f}(\xi) &= \int_{-\infty}^{+\infty} H(a-\abs{x}) \erm^{-\irm 2\pi \xi x} \,\drm x = \int_{-a}^{+a} \erm^{-\irm 2\pi \xi x}\,\drm x \\
   &= \frac{\erm^{-\irm 2\pi \xi a} - \erm^{+\irm 2\pi \xi a}}{-\irm 2\pi \xi} = \frac{\sin(2\pi \xi a)}{\pi \xi}=2 a \sinc(\pi 2 a \xi)
 \end{align*}
 met $\sinc(x) = \sin(x)/x$
 
-* voorbeeld waarbij $\widehat{f}(\xi)$ niet absoluut integreerbaar is
-* is inverse Fouriertransformatie wel goed gedefinieerd?
+$\rightarrow$ $\widehat{f}$ is niet absoluut integreerbaar: is de inverse Fouriertransformatie wel goed gedefinieerd?
 :::
+
+## Fouriertransformatie: voorbeelden
+
+![](figures/fig-fourier-pairs.svg){height="300px" fig-align="center"}
+
+* Boxfunctie $\leftrightarrow$ $\sinc$ (Voorbeeld 9.3), Gaussische functie $\leftrightarrow$ Gaussische functie (Voorbeeld 9.2)
+* Halveer de breedte van $f$ $\Rightarrow$ breedte van $\widehat{f}$ verdubbelt (schaaleigenschap, Propositie 9.2)
 
 ## Fouriertransformatie: eigenschappen {.scrollable}
 
-Fourierbeeld: $\widehat{f}(\xi) = \int_{-\infty}^{+\infty} f(x)\erm^{-\irm 2\pi \xi x} \,\drm x\quad$ (gedefinieerd voor $f \in L^1(\bbR)$)
+::: {.stelling nr="9.1"}
+Regulariteit: voor $f \in L^1(\bbR)$ is $\widehat{f}(\xi) = \int_{-\infty}^{+\infty} f(x)\erm^{-\irm 2\pi \xi x} \,\drm x$
 
-::: {.propositie nr="9.1"}
-Belangrijkste eigenschappen (bewijs eenvoudige oefening)
+* Continu: $\widehat{f}(\xi) \in C^0(\bbR)$
+* Begrensd: $\norm{\widehat{f}}_\infty = \sup_{\xi} \abs{\widehat{f}(\xi)} \leq \norm{f}_1$
+* Verdwijnt op oneindig: $\lim_{\xi \to \pm \infty} \abs{\widehat{f}(\xi)} = 0$ (Riemann-Lebesguelemma)
 
-* lineariteit: $h(x) = a f(x) + b g(x) \implies \widehat{h}(\xi) = a \widehat{f}(\xi) + b \widehat{g}(\xi)$
-* translatie: $h(x) = f(x-x_0) \implies \widehat{h}(\xi) = \erm^{-\irm 2\pi \xi x_0} \widehat{f}(\xi)$
-* modulatie: $h(x) = f(x) \erm^{\irm 2\pi \xi_0 x} \implies \widehat{h}(\xi) = \widehat{f}(\xi -\xi_0)$
-* conjugatie: $h(x) = \overline{f(x)} \implies \widehat{h}(\xi) = \overline{\widehat{f}(-\xi)}$
+of dus $\widehat{f} \in C^0_0(\bbR)$: continue functies die verdwijnen op oneindig
+:::
+
+::: {.bewijs}
+* Begrensd: $\abs{\widehat{f}(\xi)} \leq \int_{-\infty}^{+\infty} \abs{f(x)\erm^{-\irm 2\pi \xi x}}\,\drm x = \norm{f}_1$
+* Continu: $\abs{\widehat{f}(\xi + a) - \widehat{f}(\xi)} \leq \int_{-\infty}^{+\infty} \abs{f(x)}\abs{\erm^{-\irm 2\pi a x} - 1}\,\drm x \to 0$ voor $a \to 0$
+* Riemann-Lebesgue: met $\erm^{-\irm 2\pi \xi x} = -\erm^{-\irm 2\pi \xi (x + 1/(2\xi))}$ volgt
+  \begin{align*}
+  \widehat{f}(\xi) &= \frac{1}{2}\int_{-\infty}^{+\infty}\left[f(x) - f(x - 1/(2\xi))\right]\erm^{-\irm 2\pi \xi x}\,\drm x\\
+  \Rightarrow \abs{\widehat{f}(\xi)} &\leq \frac{1}{2}\norm{f(x) - f(x - 1/(2\xi))}_1 \to 0
+  \end{align*}
+:::
+
+## Fouriertransformatie: eigenschappen
+
+::: {.propositie nr="9.2"}
+Elementaire eigenschappen van $f \in L^1(\bbR) \mapsto \widehat{f} \in C^0_0(\bbR)$ (bewijs eenvoudige oefening)
+
+* Lineariteit: $h(x) = a f(x) + b g(x) \implies \widehat{h}(\xi) = a \widehat{f}(\xi) + b \widehat{g}(\xi)$
+* Translatie: $h(x) = f(x-x_0) \implies \widehat{h}(\xi) = \erm^{-\irm 2\pi \xi x_0} \widehat{f}(\xi)$
+* Modulatie: $h(x) = f(x) \erm^{\irm 2\pi \xi_0 x} \implies \widehat{h}(\xi) = \widehat{f}(\xi -\xi_0)$
+* Conjugatie: $h(x) = \overline{f(x)} \implies \widehat{h}(\xi) = \overline{\widehat{f}(-\xi)}$
 * Tijd/frequentie-omkering: $h(x) = f(-x) \implies \widehat{h}(\xi) = \widehat{f}(-\xi)$
 * Schaling: $h(x) = f(s x) \implies \widehat{h}(\xi) = \frac{1}{s} \widehat{f}(\xi/s)$
 :::
 
-## Fouriertransformatie: eigenschappen {.scrollable}
-
-::: {.stelling nr="9.2"}
-Bijkomende eigenschappen:
-
-* continu: $\widehat{f}(\xi) \in C^0(\bbR)$
-* begrensd: $\norm{\widehat{f}}_\infty = \sup_{\xi} \abs{\widehat{f}(\xi)} \leq \norm{f}_1$
-* verdwijnt op oneindig: $\lim_{\xi \to \pm \infty} \abs{\widehat{f}(\xi)} = 0$ (Riemann-Lebesguelemma)
-:::
+## Fouriertransformatie: eigenschappen
 
 ::: {.definitie nr="9.3"}
 **Convolutie**: $f,g \in L^1(\bbR) \implies h = f \ast g \in L^1(\bbR)$ met
-
-\begin{align*}
-h(x) = (f \ast g)(x) &= \int_{-\infty}^{+\infty} f(x-y) g(y)\,\drm y\\
-&= \int_{-\infty}^{+\infty} f(y) g(x-y)\,\drm y = (g \ast f)(x)
-\end{align*}
+$$\boxed{h(x) = (f \ast g)(x) = \int_{-\infty}^{+\infty} f(x-y) g(y)\,\drm y = \int_{-\infty}^{+\infty} f(y) g(x-y)\,\drm y = (g \ast f)(x)}$$
 :::
 
 ::: {.stelling nr="9.3" title="Convolutie"}
@@ -177,48 +198,62 @@ $$\boxed{\widehat{h}(\xi) = \widehat{f}(\xi) \widehat{g}(\xi)}$$
 ## Fouriertransformatie: eigenschappen
 
 ::: {.propositie nr="9.4"}
-Afgeleide: $f$ afleidbaar met stuksgewijs continue afgeleide $g=f'$ (en $f, g = f' \in L^1(\bbR)$ en $\lim_{x \to \pm \infty} \abs{f(x)}=0$)
-
-$$\Rightarrow \widehat{g}(\xi) = \irm 2\pi \xi \widehat{f}(\xi)$$
+Afgeleide: $f$ continu afleidbaar met stuksgewijs continue afgeleide $g = f'$ en $f, g = f' \in L^1(\bbR)$
+$$\boxed{\widehat{g}(\xi) = \irm 2\pi \xi \widehat{f}(\xi)}$$
 :::
 
-::: {.opmerking nr="9.12"}
-Bij uitbreiding indien voldoende regulier:
+::: {.bewijs}
+Partiële integratie; de randterm verdwijnt want $f(x) = f(0) + \int_0^x f'(t)\,\drm t$ heeft een limiet voor $x \to \pm\infty$, die nul moet zijn want $f \in L^1(\bbR)$
+:::
 
+::: {.opmerking nr="9.13"}
+Bij uitbreiding voor $f, f', \ldots, f^{(p)} \in L^1(\bbR)$:
 $$g(x) = f^{(p)}(x) \implies \widehat{f^{(p)}}(\xi) = (\irm 2\pi \xi)^p \widehat{f}(\xi)$$
-
-* Riemann-Lebesgue: $\widehat{f}(\xi)$ daalt sneller dan $\order(\xi^{-p})$
+$\rightarrow$ Riemann-Lebesgue: $\abs{\widehat{f}(\xi)}$ daalt sneller dan $1/\abs{\xi}^p$
 :::
 
-## Fouriertransformatie als unitaire transformatie {.scrollable}
+## Fouriertransformatie: eigenschappen
+
+::: {.propositie nr="9.5"}
+Vermenigvuldiging met $x$: als $f, g \in L^1(\bbR)$ met $g(x) = x f(x)$, dan is $\widehat{f}$ continu afleidbaar en
+$$\boxed{\widehat{g}(\xi) = \frac{\irm}{2\pi}\frac{\drm \widehat{f}}{\drm \xi}(\xi)}$$
+:::
+
+::: {.bewijs}
+Afgeleide naar $\xi$ onder de integraal: $\frac{\drm\ }{\drm \xi}\erm^{-\irm 2\pi \xi x} = -\irm 2\pi x\, \erm^{-\irm 2\pi \xi x}$
+:::
+
+::: {.opmerking nr="9.14"}
+Bij uitbreiding, als $x^k f(x)$ integreerbaar voor $k = 0, \ldots, p$:
+$$\frac{\drm^k \widehat{f}}{\drm \xi^k}(\xi) = (-\irm 2\pi)^k \int_{-\infty}^{+\infty} x^k f(x) \erm^{-\irm 2\pi \xi x}\,\drm x$$
+$\rightarrow$ verval van $f$ $\leftrightarrow$ gladheid van $\widehat{f}$, en gladheid van $f$ $\leftrightarrow$ verval van $\widehat{f}$
+:::
+
+## Fouriertransformatie als unitaire transformatie
 
 * We verwachten $\map{F}: L^2(\bbR) \to L^2(\bbR) : f \mapsto \widehat{f}$ een unitaire transformatie
 
 ::: {.opmerking nr="9.1"}
 $\widehat{f}$ is enkel gedefinieerd voor $f \in L^1(\bbR)$:
 
-* voor eindig interval $I$ geldt $L^2(I) \subspace L^1(I)$
-* maar niet voor $L^2(\bbR)$ (vb $f(x)= (1+x^2)^{-1/2}$)
+* Voor eindig interval $I$ geldt $L^2(I) \subspace L^1(I)$
+* Maar niet voor $L^2(\bbR)$ (vb $f(x)= (1+x^2)^{-1/2}$)
 :::
 
-* Definieer eerst $\map{F}$ op dichte deelruimte $C^0_c(\bbR) \subspace L^2(\bbR)$ (continue functies met compacte drager)
+* Definieer eerst $\map{F}$ op dichte deelruimte van functies $f \in L^2(\bbR)$ met begrensde drager (daarvoor geldt ook $f \in L^1(\bbR)$)
 
-  ::: {.lemma nr="9.5"}
-  Er geldt: $\norm{f}_2 = \norm{\widehat{f}}_2$
-
+  ::: {.lemma nr="9.6"}
+  Er geldt: $\norm{f}_2 = \norm{\widehat{f}}_2$\
   $\Rightarrow \map{F}$ is begrensd (zelfs isometrisch) en kan dus uitgebreid worden tot $L^2(\bbR)$
   :::
 
-## Fouriertransformatie als unitaire transformatie {.scrollable}
+## Fouriertransformatie als unitaire transformatie
 
 ::: {.bewijs}
 Als $\mathrm{supp}(f) \subseteq [-L/2,+L/2]$:
 $$f(x) = \frac{1}{\sqrt{L}} \sum_{k \in \bbZ} \widehat{f}_k \erm^{+\irm \frac{2\pi}{L} k x}$$
 met
-\begin{align*}
-\widehat{f}_k &= \frac{1}{\sqrt{L}} \int_{-L/2}^{+L/2} f(x)\erm^{-\irm \frac{2\pi}{L} k x}\,\drm x\\
-&= \frac{1}{\sqrt{L}} \int_{-\infty}^{+\infty} f(x)\erm^{-\irm \frac{2\pi}{L} k x}\,\drm x = \frac{1}{\sqrt{L}} \widehat{f}(k/L)
-\end{align*}
+$$\widehat{f}_k = \frac{1}{\sqrt{L}} \int_{-L/2}^{+L/2} f(x)\erm^{-\irm \frac{2\pi}{L} k x}\,\drm x = \frac{1}{\sqrt{L}} \int_{-\infty}^{+\infty} f(x)\erm^{-\irm \frac{2\pi}{L} k x}\,\drm x = \frac{1}{\sqrt{L}} \widehat{f}(k/L)$$
 en dus voor $g(x) = \erm^{\irm 2\pi \xi x} f(x)$: $\widehat{g}_k = \frac{1}{\sqrt{L}}\widehat{f}(k/L + \xi)$
 $$\Rightarrow \norm{f}_2^2 = \norm{g}_2^2 = \frac{1}{L}\sum_{k\in\bbZ} \abs{\widehat{f}(k/L + \xi)}^2$$
 en integreer over $\xi \in [0,1/L]$
@@ -229,210 +264,227 @@ en integreer over $\xi \in [0,1/L]$
 ::: {.definitie nr="9.4"}
 Voor elke functie $f \in L^2(\bbR)$ kunnen we de **Plancherel-Fourier constructie** gebruiken:
 
-* benader $f = \lim_{n\to \infty}f_n$ met $f_n(x) = f(x) H(n-\abs{x})$
-* bereken $\widehat{f_n}(\xi) = \int_{-n}^{+n} f(x) \erm^{-\irm 2\pi \xi x}\,\drm x$
-* er geldt $\norm{\widehat{f_n}}_2 =\norm{f_n}_2$ en dus is $\widehat{f_n}$ een Cauchy-rij
-* definieer $\widehat{f} = \lim_{n\to \infty} \widehat{f_n}$
+* Benader $f = \lim_{n\to \infty}f_n$ met $f_n(x) = f(x) H(n-\abs{x})$
+* Bereken $\widehat{f_n}(\xi) = \int_{-n}^{+n} f(x) \erm^{-\irm 2\pi \xi x}\,\drm x$
+* Er geldt $\norm{\widehat{f_n}}_2 =\norm{f_n}_2$ en dus is $\widehat{f_n}$ een Cauchy-rij
+* Definieer $\widehat{f} = \lim_{n\to \infty} \widehat{f_n}$
 :::
 
 ## Fouriertransformatie als unitaire transformatie {.scrollable}
 
 Eigenschappen (wegens continuïteit van norm/inwendig product)
 
-::: {.stelling nr="9.6" title="Plancherel"}
+::: {.stelling nr="9.7" title="Plancherel"}
 $\norm{f} =\norm{\widehat{f}}$ voor alle $f \in L^2(\bbR)$ (en dus $\map{F}:f \mapsto \widehat{f}$ is isometrisch)
 :::
 
-::: {.stelling nr="9.7" title="Parseval"}
+::: {.stelling nr="9.8" title="Parseval"}
 $\inner{f}{g} = \inner{\widehat{f}}{\widehat{g}}$ voor alle $f,g \in L^2(\bbR)$
 :::
 
-::: {.stelling nr="9.8" title="Zwakke Parseval-relatie"}
+::: {.stelling nr="9.9" title="Zwakke Parseval-relatie"}
 $\int_{-\infty}^{+\infty} f(x) \widehat{g}(x) \,\drm x = \int_{-\infty}^{+\infty} \widehat{f}(x) g(x)\,\drm x$
 :::
 
-::: {.gevolg nr="9.9"}
-$\map{F}^\dagger(f) = \conj{\map{F}(\conj{f})}$ en dus is $\map{F}^\dagger$ ook isometrisch
+::: {.gevolg nr="9.10"}
+$\map{F}^\dagger(f) = \conj{\map{F}(\conj{f})}$ en dus is $\map{F}^\dagger$ ook isometrisch: $\norm{\map{F}^\dagger f}_2 = \norm{\map{F}(\conj{f})}_2 = \norm{f}_2$
 :::
 
-::: {.stelling nr="9.10"}
+::: {.stelling nr="9.11"}
 $\Rightarrow$ $\map{F}$ is een unitaire transformatie $L^2(\bbR) \to L^2(\bbR)$: $\map{F}^\dagger = \map{F}^{-1}$
 :::
 
-## Toepassing: Gaussische distributie {.scrollable}
+## Toepassing: Gaussische distributie
 
-* Gaussische distributie: $f_\sigma(x) = \frac{1}{\sigma \sqrt{2\pi}} \erm^{-\frac{x^2}{2\sigma^2}}$
+Gaussische distributie met gemiddelde $0$ en standaardafwijking $\sigma$: $f_\sigma(x) = \frac{1}{\sigma \sqrt{2\pi}} \erm^{-\frac{x^2}{2\sigma^2}}$
 
-  $$\Rightarrow \frac{\drm \widehat{f}_\sigma}{\drm \xi} (\xi) = \frac{1}{\sigma \sqrt{2\pi}}\int_{-\infty}^{+\infty} (-\irm 2\pi x) \erm^{-\frac{x^2}{2\sigma^2} - \irm 2\pi \xi x}\,\drm x$$
+* Differentiaalvergelijking (met $f_\sigma$, $f'_\sigma$ en $x f_\sigma$ integreerbaar):
+  $$f'_\sigma(x) = -\frac{x}{\sigma^2} f_\sigma(x)$$
+* Fouriertransformatie via Propositie 9.4 (links) en Propositie 9.5 (rechts):
+  $$\irm 2\pi \xi\, \widehat{f}_\sigma(\xi) = -\frac{1}{\sigma^2}\frac{\irm}{2\pi}\frac{\drm \widehat{f}_\sigma}{\drm \xi}(\xi) \quad\Rightarrow\quad \frac{\drm \widehat{f}_\sigma}{\drm \xi}(\xi) = -4\pi^2\sigma^2\xi\, \widehat{f}_\sigma(\xi)$$
+* Met $\widehat{f}_\sigma(0) = \int_{-\infty}^{+\infty} f_\sigma(x)\,\drm x = 1$:
+  $$\boxed{\widehat{f}_\sigma(\xi) = \erm^{-2\pi^2\sigma^2 \xi^2}} \quad \text{opnieuw een Gaussische functie}$$
 
-  vanwege
-  $$\frac{\drm\ }{\drm x}\left(\erm^{-\frac{x^2}{2\sigma^2} - \irm 2\pi \xi x}\right) = -\left(\frac{x}{\sigma^2} +\irm 2\pi \xi\right) \erm^{-\frac{x^2}{2\sigma^2} - \irm 2\pi \xi x}$$
+## Toepassing: karakteristieke functie
 
-  $$\Rightarrow \frac{\drm \widehat{f}_\sigma}{\drm \xi} (\xi) = -4\pi^2 \sigma^2 \xi \widehat{f}_\sigma(\xi)$$
+Stochastische variabele $X$ met probabiliteitsdistributie $f_X$: $\langle g(X) \rangle = \int_{-\infty}^{+\infty} g(x) f_X(x)\,\drm x$\
+**Karakteristieke functie**: $\;\boxed{\varphi_X(\xi) = \langle \erm^{-\irm 2\pi \xi X}\rangle = \widehat{f}_X(\xi)}$
 
-  in combinatie met $\widehat{f}_\sigma(0) = \frac{1}{\sigma \sqrt{2\pi}}\int_{-\infty}^{+\infty} \erm^{-\frac{x^2}{2\sigma^2}}\,\drm x = 1$ geldt dan $\widehat{f}_\sigma(\xi) = \erm^{-2\pi^2\sigma^2 \xi^2}$
+::: {.opmerking nr="9.19"}
+In de kansrekening meestal $\langle \erm^{\irm t X}\rangle$: hier $t = -2\pi\xi$, zodat $\varphi_X = \widehat{f}_X$
+:::
 
-  $\Rightarrow$ $(f_{\sigma_1} \ast f_{\sigma_2})(x) = f_{\sqrt{\sigma_1^2+\sigma_2^2}}(x)$
+* Genereert momenten (Opmerking 9.14 met $\xi = 0$):
+  $$\varphi_X^{(k)}(0) = (-\irm 2\pi)^k\langle  X^k \rangle \implies \varphi_X(\xi) = \sum_{k=0}^{+\infty}\frac{(-\irm 2\pi)^k}{k!}  \langle X^k \rangle \xi^k$$
+* Gaussische distributie met gemiddelde $\mu$:
+  $$\varphi_{\mu,\sigma}(\xi) = \erm^{-\irm 2\pi \xi \mu - 2\pi^2\sigma^2 \xi^2} = 1 -\irm 2\pi \mu \xi - 2\pi^2 (\mu^2+\sigma^2) \xi^2 + \ldots$$
+  $\rightarrow$ elke andere distributie met dezelfde $\mu$ en $\sigma$: verschil pas vanaf $\order(\xi^3)$
 
-## Toepassing: karakteristieke functie {.scrollable}
+## Toepassing: cumulanten en sommen
 
-* Voor willekeurige probabiliteitsdistributie $f_X(x)$:
-
-  * **karakteristieke functie** $\varphi_X(\xi) = \langle \erm^{-\irm 2\pi \xi X}\rangle = \widehat{f}_X(\xi)$
-  * genereert momenten:
-    $$\varphi_X^{(k)}(0) = (-\irm 2\pi)^k\langle  X^k \rangle \implies \varphi_X(\xi) = \sum_{k=0}^{+\infty}\frac{(-\irm 2\pi)^k}{k!}  \langle X^k \rangle \xi^k$$
-  * Gaussische distributie met gemiddelde $\mu$:
-    $$\varphi_{\mu,\sigma}(\xi) = \erm^{-\irm 2\pi \xi \mu - 2\pi^2\sigma^2 \xi^2} = 1 -\irm 2\pi \mu \xi - 2\pi^2 (\mu^2+\sigma^2) \xi^2 + \ldots$$
-
-  beter via logaritme: 	$\kappa_X(\xi) = \log \varphi_X(\xi) = \log \langle{\erm^{-\irm 2\pi \xi X}}\rangle$
-  * genereert cumulanten
-  * $\kappa_{\mu,\sigma}(\xi) = -\irm 2\pi \mu \xi - 2\pi^2\sigma^2 \xi^2$
-
+* Beter via logaritme: $\kappa_X(\xi) = \log \varphi_X(\xi) = \log \langle \erm^{-\irm 2\pi \xi X}\rangle$ (genereert cumulanten)
+  * Gaussische distributie: exact $\kappa_{\mu,\sigma}(\xi) = -\irm 2\pi \mu \xi - 2\pi^2\sigma^2 \xi^2$
+  * Andere distributies: bijkomende termen $\order(\xi^3)$\
     $\Rightarrow$ Gaussische distributie: unieke distributie waarvoor alle cumulanten hoger dan 2de orde verdwijnen
+* Som van onafhankelijke variabelen $X_1$ en $X_2$:
+  $$\langle g(X_1 + X_2)\rangle = \iint g(x_1 + x_2) f_1(x_1) f_2(x_2)\,\drm x_1\,\drm x_2 = \int g(x) (f_1 \ast f_2)(x)\,\drm x$$
+  $\Rightarrow$ distributie van $X_1 + X_2$ is $f_1 \ast f_2$, en dus (Stelling 9.3) $\varphi_{X_1 + X_2} = \varphi_{X_1}\varphi_{X_2}$
+  * Twee Gaussische variabelen: $\widehat{f}_{\sigma_1}\widehat{f}_{\sigma_2} = \erm^{-2\pi^2(\sigma_1^2 + \sigma_2^2)\xi^2}$ $\Rightarrow$ $f_{\sigma_1} \ast f_{\sigma_2} = f_{\sqrt{\sigma_1^2 + \sigma_2^2}}$: varianties tellen op
 
-## Toepassing: centrale limietstelling {.scrollable}
+## Toepassing: centrale limietstelling
 
-Stel $n$ stochastische variabelen $X_1,\ldots, X_n$, en hun gemiddelde $X = \frac{1}{n}(X_1 + X_2 + \ldots + X_n)$
+$n$ onafhankelijke variabelen $X_i$ met dezelfde distributie (gemiddelde $\mu$, standaardafwijking $\sigma$): $\varphi(\xi) = \erm^{\kappa(\xi)}$ met $\kappa(\xi) = -\irm 2\pi\mu\xi - 2\pi^2\sigma^2\xi^2 + \order(\xi^3)$
 
-\begin{align*}
-	\varphi_X(\xi) = \langle{\erm^{-\irm 2\pi \xi X}\rangle} &= \int\drm x_1 \int \drm x_2 \ldots \int\drm x_n  \erm^{-\irm 2\pi \xi (x_1+x_2 + \ldots + x_n)/n}\\
-	&\qquad\qquad f_1(x_1) f_2(x_2) \ldots f_n(x_n)\nonumber\\
-	& = \varphi_{X_1}(\xi/n) \varphi_{X_2}(\xi/n) \ldots \varphi_{X_n}(\xi/n) .
-\end{align*}
+* Gemiddelde $X = \frac{1}{n}(X_1 + \ldots + X_n)$: $\varphi_X(\xi) = \left(\varphi(\xi/n)\right)^n$ (product en schaaleigenschap)
+  $$\kappa_X(\xi) = n\,\kappa(\xi/n) = -\irm 2\pi\mu\xi - 2\pi^2\left(\frac{\sigma}{\sqrt{n}}\right)^2\xi^2 + \order(\xi^3/n^2)$$
+  $\rightarrow$ gemiddelde $\mu$, standaardafwijking $\sigma_X = \sigma/\sqrt{n} \to 0$
+* Vorm: herschaal $Z = (X - \mu)/\sigma_X$ met gemiddelde $0$ en standaardafwijking $1$
+  $$\kappa_Z(\xi) = -2\pi^2\xi^2 + \order(\xi^3/\sqrt{n})$$
 
-Als alle $\varphi_{X_i}(\xi)$ gelijk, met $\varphi_{X_i}(\xi) = \varphi(\xi) =  \erm^{\kappa(\xi)} = \erm^{-2\pi \irm \mu \xi - 2\pi^2 \sigma^2 \xi^2 + \mathcal{O}(\xi^3)}$:
+$\Rightarrow$ **Centrale limietstelling**: het gemiddelde van $n$ onafhankelijke, identiek verdeelde variabelen is bij benadering Gaussisch met gemiddelde $\mu$ en standaardafwijking $\sigma/\sqrt{n}$, met correcties $\order(1/\sqrt{n})$
 
-\begin{align*}
-\kappa_X(\xi) &= n \log(\varphi(\xi/n)) = n \kappa(\xi/n)\\
-&= -2\pi \irm \mu \xi - 2\pi^2 \left(\frac{\sigma}{\sqrt{n}}\right)^2  \xi^2 + \mathcal{O}(\xi^3/n^2).
-\end{align*}
+## Toepassing: centrale limietstelling
 
-$\Rightarrow$ **Centrale limietstelling**: gemiddelde van $n$ identiek verdeelde stochastische variabelen volgt een Gaussische verdeling met gemiddelde $\mu_X=\mu$, $\sigma_X = \sigma/\sqrt{n}$, op correcties $\order(1/n^2)$ en kleiner na.
+![](figures/fig-clt.svg){height="380px" fig-align="center"}
+
+* Exponentiële distributie $f(x) = \erm^{-x}$ ($x \geq 0$, $\mu = \sigma = 1$): sterk asymmetrisch
+* Asymmetrie verdwijnt traag, als $1/\sqrt{n}$
 
 # Distributies
 
-## Distributies: motivatie {.scrollable}
+## Distributies: motivatie
 
-* Motivatie komt uit de fysica (vb elektromagnetisme): brontermen zijn grillig op microscopische schaal maar de details hiervan zijn irrelevant voor observaties op macroscopische schaal
-
-* Distributietheorie: wiskundig rigoureus formalisme om met concepten zoals "Dirac delta" (puntbron) en gelijkaardige constructies te werken. Twee ingrediënten:
-  * bijzondere limiet of veralgemening van reguliere functies $f$ met irrelevante microscopische details
-  * macroscopische uitmiddeling $\int f(x) \varphi(x)\,\drm x$, met $\varphi(x)$ een "brave" testfunctie die bijvoorbeeld het profiel van een fysisch meettoestel modelleert
-
-  * $T_f:\varphi \mapsto \int f(x) \varphi(x)\,\drm x$ is een lineaire functionaal van $\varphi$; kunnen we deze constructie veralgemenen naar lineaire functionalen $T[\varphi]$ die strikt gesproken niet als zulke integraal kunnen worden beschreven, maar wel dezelfde eigenschappen hebben?
-    * continuïteit: $\lim_{n\to \infty} T[\varphi_n(x)] = T[\varphi(x)]$ als $\lim_{n\to \infty} \varphi_n(x)=\varphi(x)$
-
-      $\Rightarrow$ hangt af van wat de limiet $\lim_{n\to \infty} \varphi_n(x)=\varphi(x)$ betekent.
+* Fysica (vb elektromagnetisme): microscopische details van bronnen zijn irrelevant voor macroscopische observaties
+* Distributietheorie: rigoureus formalisme voor de "Dirac delta" (puntbron) en verwante objecten
+* Twee ingrediënten:
+  * Reguliere functie $f$ (of een limiet ervan) met irrelevante microscopische details
+  * Uitmiddeling met een "brave" testfunctie $\varphi$ (vb profiel van een meettoestel):
+    $$\boxed{T_f[\varphi] = \int f(x)\varphi(x)\,\drm x}$$
+* Veralgemeen naar lineaire functionalen $T[\varphi]$ die niet als zo'n integraal te schrijven zijn
+* Vereiste: continuïteit, $T[\varphi_n] \to T[\varphi]$ als $\varphi_n \to \varphi$\
+  $\Rightarrow$ welke testfuncties, en wat betekent $\varphi_n \to \varphi$?
 
 ## Testfuncties {.scrollable}
 
 ::: {.definitie nr="9.5"}
 **Testfuncties**: gladde functies met eventuele lokaliteitsvoorwaarden, gedefinieerd op gebied $\Omega \subseteq \bbR^d$
 
-(hier meestal $d=1$ maar we hebben ook hoger-dimensionale veralgemening nodig)
+(hier meestal $d = 1$ maar we hebben ook hoger-dimensionale veralgemening nodig)
 
-3 families $\mathcal{D}(\Omega) \subspace \mathcal{S}(\Omega) \subspace \mathcal{E}(\Omega)$ (samenvallend voor compacte $\Omega$):
+3 families $\D(\Omega) \subspace \Schw(\Omega) \subspace \E(\Omega)$:
 
-* $\mathcal{E}(\Omega) = C^{\infty}(\Omega)$: oneindig afleidbare (=gladde) functies
-* $\mathcal{D}(\Omega) = C^{\infty}_c(\Omega)$: gladde functies met compacte drager
-* $\mathcal{S}(\Omega)$: **Schwartz-ruimte**: gladde en voldoende snel dalende functies, zodat
-  $$\sup_{\vec{x} \in \bbR^d} \abs{x_1^{k_1} \cdots x_d^{k_d} \frac{\partial^{l_1}\ }{\partial x_1^{l_1}}\cdots \frac{\partial^{l_d}\ }{\partial x_d^{l_d}} \varphi(\vec{x})} < \infty$$
-  voor alle $k_1,\ldots,k_d,l_1, \ldots, l_d \in \bbN$
+* $\E(\Omega) = C^\infty(\Omega)$: oneindig afleidbare (=gladde) functies
+* $\D(\Omega) = C_c^\infty(\Omega)$: gladde functies met compacte drager
+* $\Schw(\Omega)$: **Schwartz-ruimte**: gladde en voldoende snel dalende functies, zodat
+  $$\sup_{\vec{x} \in \bbR^d} \abs{x_1^{k_1} \cdots x_d^{k_d} \frac{\partial^{l_1}\ }{\partial x_1^{l_1}} \cdots \frac{\partial^{l_d}\ }{\partial x_d^{l_d}} \varphi(\vec{x})} < \infty$$
+  voor alle $k_1, \ldots, k_d, l_1, \ldots, l_d \in \bbN$
 :::
 
-## Testfuncties
+## Testfuncties {.scrollable}
 
-::: {.propositie nr="9.11"}
-$\Rightarrow$ voor $\varphi \in \mathcal{S}(\bbR)$: alle functies $\varphi_{k,l}(x) = x^k \frac{\partial^l \varphi(x)}{\partial x^l}$ continu en in $L^1(\bbR)$
+::: {.propositie nr="9.12"}
+Voor $\varphi \in \Schw(\bbR)$ geldt $\widehat{\varphi} \in \Schw(\bbR)$
+:::
 
-$\Rightarrow$ $\widehat{\varphi_{k,l}}(\xi)$ bestaat, continu en gaat naar nul op oneindig, met
-$$\widehat{\varphi}_{k,l}(\xi) =\left(-\frac{1}{2\pi\irm}\right)^k \left(2\pi\irm\right)^l \frac{\drm^k\ }{\drm \xi^k}\left[ \xi^l \widehat{\varphi}(\xi)\right]$$
+::: {.bewijs}
+* $\psi_{k,l}(x) = \frac{\drm^l\ }{\drm x^l}\left(x^k\varphi(x)\right)$ zit in $\Schw(\bbR)$ en dus in $L^1(\bbR)$
+* Propositie 9.4 en 9.5 (en hun uitbreidingen):
+  $$\widehat{\psi}_{k,l}(\xi) = (\irm 2\pi\xi)^l \left(\frac{\irm}{2\pi}\right)^k \frac{\drm^k \widehat{\varphi}}{\drm \xi^k}(\xi)$$
+* $\widehat{\varphi}$ oneindig afleidbaar, en $\widehat{\psi}_{k,l} \in C^0_0(\bbR)$ is begrensd: $\sup_\xi \abs{\xi^l \widehat{\varphi}^{(k)}(\xi)} < \infty$ $\Rightarrow$ $\widehat{\varphi} \in \Schw(\bbR)$
+:::
 
-$\Rightarrow$ $\widehat{\varphi}$ ook in $\mathcal{S}(\bbR)$
+::: {.voorbeeld nr="9.4"}
+Bekendste voorbeeld: $\varphi(x) = \exp(-x^2) \in \Schw(\bbR)$, en ook $p(x)\exp(-x^2)$ met $p$ een veelterm
 :::
 
 ## Testfuncties: voorbeelden {.scrollable}
 
-::: {.voorbeeld nr="9.4"}
-$\varphi(x) \in \mathcal{S}(\bbR)$: bekendste voorbeeld is $\varphi(x) = \exp(-x^2)$
+$\varphi \in \D(\bbR)$: glad en toch compacte drager? Kan, want glad $\neq$ analytisch
 
-* ook $\varphi(x) = p(x) \exp(-x^2)$ voor arbitraire veelterm $p(x)$
+:::: {.columns style="font-size: 90%;"}
+::: {.column width="50%"}
+::: {.voorbeeld nr="9.5"}
+Bump-functies
+$$\rho_a(x) = \begin{cases} \exp\left(-\frac{a^2}{a^2 - x^2}\right), & \abs{x} < a\\ 0, & \abs{x} \geq a\end{cases}$$
 :::
+:::
+::: {.column width="50%"}
+::: {.voorbeeld nr="9.6"}
+$(f \ast \rho_a)(x)$ met $f$ continu met compacte drager; met genormaliseerde $\rho_a/\norm{\rho_a}_1$ geldt $f \ast \rho_a \to f$ uniform voor $a \to 0$
+:::
+:::
+::::
 
-* $\varphi \in \mathcal{D}(\bbR)$: gladde functie en toch compacte drager?
+![](figures/fig-bump.svg){height="200px" fig-align="center"}
 
-  * glad $\neq$ analytisch (in elk punt Taylorreeks met eindige convergentieradius)
-
-  voorbeelden:
-
-  ::: {.voorbeeld nr="9.5"}
-  Bump-functies $\rho_a(x) = \begin{cases} 0, & \abs{x} > a\\ \exp\left(-\frac{a^2}{a^2 - x^2}\right),& \abs{x} \leq a \end{cases}$
-  :::
-
-  ::: {.voorbeeld nr="9.6"}
-  $(f \ast \rho_a)(x)$ met $f$ een continue functie met compacte drager
-  :::
-
-  ::: {.voorbeeld nr="9.7"}
-  $f(x)\rho_a(x)$ met $f$ een gladde functie ($f \in \mathcal{E}(\bbR)$)
-  :::
+:::: {.columns style="font-size: 90%;"}
+::: {.column width="50%"}
+::: {.voorbeeld nr="9.7"}
+$f(x)\rho_a(x)$ met $f$ een gladde functie ($f \in \E(\bbR)$)
+:::
+:::
+::: {.column width="50%"}
+::: {.opmerking nr="9.22"}
+$\widehat{\varphi}$ heeft geen compacte drager tenzij $\varphi = 0$: $\widehat{\varphi} \in \Schw(\bbR)$ maar $\widehat{\varphi} \notin \D(\bbR)$
+:::
+:::
+::::
 
 ## Testfuncties en limieten
 
 ::: {.definitie nr="9.7"}
-**Distributies** zijn continue lineaire functionalen op ruimte van testfuncties:
+**Distributies** $T \in \D^\ast(\Omega)$ zijn continue lineaire functionalen $T : \D(\Omega) \to \bbF$ op de ruimte van testfuncties:
 
-* notatie: $\mathcal{D}^\ast(\Omega)$, $\mathcal{S}^\ast(\Omega)$, $\mathcal{E}^\ast(\Omega)$
-* we bekijken in eerste instantie $\mathcal{D}^\ast(\Omega)$
-* we focussen op $\Omega = \bbR$
+* Lineariteit: $T[a\varphi + b\psi] = a T[\varphi] + b T[\psi]$ voor alle $\varphi, \psi \in \D(\Omega)$ en $a, b \in \bbF$
+* Continuïteit: voor elke rij $(\varphi_n)_{n \in \bbN_0}$ die convergeert in $\D(\Omega)$
+  $$\boxed{\lim_{n\to\infty} T[\varphi_n] = T\left[\lim_{n\to\infty}\varphi_n\right]}$$
 :::
 
-* Continuïteit van distributies zal afhangen van definitie van limiet van testfuncties: hoe strikter de definitie van convergentie, hoe gemakkelijker er zal voldaan zijn aan $\lim_{n \to \infty}T[\varphi_n] = T[\lim_{n \to \infty}\varphi_n]$
+* Analoog $\Schw^\ast(\Omega)$ en $\E^\ast(\Omega)$; we bekijken in eerste instantie $\D^\ast(\Omega)$, met focus op $\Omega = \bbR$
+* Continuïteit hangt af van de definitie van convergentie van testfuncties: hoe strikter die definitie, hoe gemakkelijker aan continuïteit voldaan is
 
-## Testfuncties en limieten {.scrollable}
+## Testfuncties en limieten
 
 ::: {.definitie nr="9.6"}
-**Convergentie in $\mathcal{D}(\Omega)$**: $\lim_{n \to \infty}\varphi_n = \varphi$ als en slechts als
+**Convergentie in $\D(\Omega)$**: $\lim_{n\to\infty}\varphi_n = \varphi$ als en slechts als
 
-* er bestaat een compacte deelverzameling $K \subseteq \Omega$ zodat $\mathrm{supp}(\varphi_n) \subseteq K$
-* uniforme convergentie van alle afgeleiden:
-  $$\lim_{n\to\infty} \sup_{x \in \Omega} \abs{\varphi_n^{(p)}(x) - \varphi^{(p)}(x)} = \lim_{n\to\infty} \sup_{x \in K} \abs{\varphi_n^{(p)}(x) - \varphi^{(p)}(x)} = 0$$
+* Er bestaat een compacte deelverzameling $K \subseteq \Omega$ zodat $\mathrm{supp}(\varphi_n) \subseteq K$
+* Uniforme convergentie van alle (partiële) afgeleiden:
+  $$\lim_{n\to\infty} \sup_{x\in\Omega}\abs{\varphi_n^{(p)}(x) - \varphi^{(p)}(x)} = \lim_{n\to\infty} \sup_{x\in K}\abs{\varphi_n^{(p)}(x) - \varphi^{(p)}(x)} = 0$$
 :::
 
-* Convergentie in $\mathcal{S}(\Omega)$ (en $\mathcal{E}(\Omega)$): zie later $\rightarrow$ zodanig dat $\mathcal{E}^\ast(\Omega) \subspace \mathcal{S}^\ast(\Omega) \subspace \mathcal{D}^\ast(\Omega)$
-
+* Convergentie in $\Schw(\Omega)$: zie later (getemperde distributies)
 * Dit soort definitie voor limiet komt niet uit norm of metriek
 
-## Reguliere en singuliere distributies {.scrollable}
+## Reguliere en singuliere distributies
 
-::: {.propositie nr="9.12"}
-**Reguliere distributie**: voor elke functie $f$ die "lokaal integreerbaar is": $\int_K \abs{f(x)}\,\drm x$ bestaat voor elke compacte deelverzameling $K \subset \bbR$:
+::: {.definitie nr="9.8"}
+$f$ is **lokaal integreerbaar**, $f \in L^1_{\mathrm{loc}}(\Omega)$, als $\int_K \abs{f(x)}\,\drm x$ bestaat en eindig is voor elke compacte $K \subseteq \Omega$
+:::
 
-$$T_f[\varphi] = \int_{-\infty}^{+\infty} f(x)\varphi(x)\,\drm x$$
+::: {.propositie nr="9.13"}
+Elke $f \in L^1_{\mathrm{loc}}(\Omega)$ definieert een distributie, de **reguliere distributie**
+$$\boxed{T_f[\varphi] = \int_\Omega f(x)\varphi(x)\,\drm x}$$
 :::
 
 ::: {.voorbeeld nr="9.8"}
-$T_H[\varphi] = \int_0^{+\infty} \varphi(x)\,\drm x$ $\rightarrow$ Reguliere distributie horende bij
-$$H(x) = \theta(x) = \begin{cases} 0, & x < 0\\ 1, & x \geq 0 \end{cases}$$
+$T_H[\varphi] = \int_0^{+\infty}\varphi(x)\,\drm x$ $\rightarrow$ Reguliere distributie horende bij
+$$H(x) = \theta(x) = \begin{cases} 0, & x < 0\\ 1, & x \geq 0\end{cases}$$
 :::
 
-## Reguliere en singuliere distributies {.scrollable}
+## Reguliere en singuliere distributies
 
 ::: {.bewijs}
 * Goed gedefinieerd:
-  \begin{align*}
-  \abs{T_f[\varphi]} &\leq \int_{\Omega} \abs{f(x)} \abs{\varphi(x)}\,\drm x= \int_{K} \abs{f(x)} \abs{\varphi(x)}\,\drm x\\
-  &\leq \left(\sup_{x \in K} \abs{\varphi(x)}\right)\left(\int_K \abs{f(x)}\,\drm x\right)
-  \end{align*}
+  $$\abs{T_f[\varphi]} \leq \int_\Omega \abs{f(x)}\abs{\varphi(x)}\,\drm x = \int_K \abs{f(x)}\abs{\varphi(x)}\,\drm x \leq \left(\sup_{x\in K}\abs{\varphi(x)}\right)\left(\int_K \abs{f(x)}\,\drm x\right)$$
 * Continu:
   \begin{align*}
-  \abs{T_f[\varphi] - T_f[\varphi_n]} &= \abs{\int_\Omega f(x) (\varphi(x) - \varphi_n(x))\,\drm x}\\
-  &\leq \int_K \abs{f(x)} \abs{\varphi(x) - \varphi_n(x)}\,\drm x\\
-  &\leq \left(\sup_{x \in K} \abs{\varphi(x) - \varphi_n(x)}\right) \left(\int_K \abs{f(x)}\,\drm x\right)
+  \abs{T_f[\varphi] - T_f[\varphi_n]} &= \abs{\int_\Omega f(x)\left(\varphi(x) - \varphi_n(x)\right)\drm x} \leq \int_K \abs{f(x)}\abs{\varphi(x) - \varphi_n(x)}\,\drm x\\
+  &\leq \left(\sup_{x\in K}\abs{\varphi(x) - \varphi_n(x)}\right)\left(\int_K\abs{f(x)}\,\drm x\right)
   \end{align*}
 :::
 
-## Reguliere en singuliere distributies {.scrollable}
+## Reguliere en singuliere distributies
 
 ::: {.definitie nr="9.9"}
 **Singuliere of anomale distributie**: elke distributie die niet regulier is
@@ -443,15 +495,15 @@ Bekendste voorbeeld: de **Dirac delta**
 $$\boxed{\delta_a[\varphi] = \varphi(a)}$$
 :::
 
-::: {.opmerking nr="9.24"}
-Schrijven als $\delta[\varphi] = \int_{-\infty}^{+\infty} \delta(x)\varphi(x)\,\drm x$?
+::: {.opmerking nr="9.27"}
+Schrijven als $\delta[\varphi] = \int_{-\infty}^{+\infty}\delta(x)\varphi(x)\,\drm x$?
 
 * Er bestaat geen functie $\delta$ met deze eigenschap
 * "Veralgemeende functies" (vooral in Russische literatuur)
 :::
 
-::: {.opmerking nr="9.23"}
-Analoog in hogere dimensies: $\delta_{\vec{a}}[\varphi] = \int_{\bbR^d} \delta_{\vec{a}}(\vec{x}) \varphi(\vec{x}) \,\drm x = \varphi(\vec{a})$
+::: {.opmerking nr="9.26"}
+Analoog in hogere dimensies: $\delta_{\vec{a}}[\varphi] = \int_{\bbR^d}\delta_{\vec{a}}(\vec{x})\varphi(\vec{x})\,\drm \vec{x} = \varphi(\vec{a})$
 :::
 
 ## Elementaire bewerkingen met distributies
@@ -461,581 +513,485 @@ Bewerkingen op distributies: translatie, herschaling, afgeleide, Fourier …
 * Eerst op reguliere distributies $T_f$: doe bewerking op $f$ en vind manier om dit om te zetten naar bewerking op testfunctie $\varphi$
 * Neem dit als een definitie die ook geldt voor singuliere distributies
 
-Translatie en herschaling: $(\map{\tau}_a f)(x) = f(x-a)$ en $(\map{\sigma}_s f)(x) = f(s x)$
+Translatie en herschaling: $(\map{\tau}_a f)(x) = f(x-a)$ en $(\map{\sigma}_s f)(x) = f(sx)$
 
-* $\map{\tau}_a T_f[\varphi] = \int_{\bbR} f(x-a) \varphi(x)\,\drm x = \int_{\bbR} f(y) \varphi(y+a)\,\drm y = T_f[\map{\tau}_{-a} \varphi]$
-* $\map{\sigma}_s T_f[\varphi] = \int_{\bbR} f(s x) \varphi(x)\,\drm x = \frac{1}{\abs{s}} \int_{\bbR} f(y) \varphi(y/s)\,\drm y = \frac{1}{\abs{s}} T_f[\map{\sigma}_{1/s} \varphi]$
+* $\map{\tau}_a T_f[\varphi] = \int_\bbR f(x-a)\varphi(x)\,\drm x = \int_\bbR f(y)\varphi(y+a)\,\drm y = T_f[\map{\tau}_{-a}\varphi]$
+* $\map{\sigma}_s T_f[\varphi] = \int_\bbR f(sx)\varphi(x)\,\drm x = \frac{1}{\abs{s}}\int_\bbR f(y)\varphi(y/s)\,\drm y = \frac{1}{\abs{s}} T_f[\map{\sigma}_{1/s}\varphi]$
+
+::: {.definitie nr="9.11"}
+**Translatie en herschaling** van $T \in \D^\ast(\bbR^d)$:
+$$\boxed{(\map{\tau}_{\vec{a}} T)[\varphi] = T[\map{\tau}_{-\vec{a}}\varphi] \quad\text{en}\quad (\map{\sigma}_s T)[\varphi] = \frac{1}{\abs{s}^d} T[\map{\sigma}_{1/s}\varphi]}$$
+:::
 
 ## Elementaire bewerkingen met distributies
 
 Daaruit volgt (veralgemening naar meer dimensies)
 
 ::: {.voorbeeld nr="9.9"}
-* $(\map{\tau}_{\vec{a}} \delta)[\varphi] = (\map{\tau}_{-\vec{a}} \varphi)(\vec{0}) = \varphi(\vec{0}+\vec{a}) = \delta_{\vec{a}}[\varphi]$
-  $$\Rightarrow \int_{\bbR^d}\delta(\vec{x}-\vec{a})\varphi(\vec{x})\,\drm \vec{x} =\int_{\bbR^d}\delta_{\vec{a}} (\vec{x})\varphi(\vec{x})\,\drm \vec{x}$$
-* $(\map{\sigma}_s \delta)[\varphi] = \frac{1}{\abs{s}^d} \delta[\map{\sigma}_{1/s}\varphi] = \frac{1}{\abs{s}^d} \varphi(\vec{0}/s) = \frac{1}{\abs{s}^d} \varphi(\vec{0}) = \frac{1}{\abs{s}^d} \delta[\varphi]$
-  $$\Rightarrow \int_{\bbR^d}\delta(s \vec{x})\varphi(\vec{x})\,\drm \vec{x} = \frac{1}{\abs{s}^d} \int_{\bbR^d}\delta(\vec{x})\varphi(\vec{x})\,\drm \vec{x}$$
+Translatie en herschaling van $\delta$:
+
+$(\map{\tau}_{\vec{a}}\delta)[\varphi] = (\map{\tau}_{-\vec{a}}\varphi)(\vec{0}) = \varphi(\vec{0} + \vec{a}) = \delta_{\vec{a}}[\varphi]$
+$$\Rightarrow \int_{\bbR^d}\delta(\vec{x} - \vec{a})\varphi(\vec{x})\,\drm\vec{x} = \int_{\bbR^d}\delta_{\vec{a}}(\vec{x})\varphi(\vec{x})\,\drm\vec{x}$$
+
+$(\map{\sigma}_s\delta)[\varphi] = \frac{1}{\abs{s}^d}\delta[\map{\sigma}_{1/s}\varphi] = \frac{1}{\abs{s}^d}\varphi(\vec{0}/s) = \frac{1}{\abs{s}^d}\varphi(\vec{0}) = \frac{1}{\abs{s}^d}\delta[\varphi]$
+$$\Rightarrow \int_{\bbR^d}\delta(s\vec{x})\varphi(\vec{x})\,\drm\vec{x} = \frac{1}{\abs{s}^d}\int_{\bbR^d}\delta(\vec{x})\varphi(\vec{x})\,\drm\vec{x}$$
 :::
 
-## Elementaire bewerkingen met distributies {.scrollable}
+## Elementaire bewerkingen met distributies
 
 * Product van distributies? Niet gedefinieerd
-
 * Product van een distributie en een gladde functie:
+  * Voor reguliere distributie:
+    $$(\psi T_f)[\varphi] = T_{\psi f}[\varphi] = \int_{\bbR^d} f(\vec{x})\psi(\vec{x})\varphi(\vec{x})\,\drm^d\vec{x} = T_f[\psi\varphi]$$
 
-  * voor reguliere distributie:
-    $$(\psi T_f)[\varphi] = T_{\psi f}[\varphi] =\int_{\bbR^d} f(\vec{x}) \psi(\vec{x})\varphi(\vec{x}) \,\drm^d\vec{x} = T_f[\psi \varphi]$$
+::: {.definitie nr="9.12"}
+Algemene definitie van het **product met een gladde functie**:
+$$\boxed{(\psi T)[\varphi] = T[\psi\varphi]}$$
+Inderdaad: voor $\varphi \in \D(\bbR)$ en $\psi \in C^\infty(\bbR)$: puntsgewijs product $\psi\varphi \in \D(\bbR)$
+:::
 
-  ::: {.definitie nr="9.12"}
-  Algemene definitie: $(\psi T)[\varphi] = T[\psi \varphi]$
-
-  inderdaad: voor $\varphi \in \mathcal{D}(\bbR)$ en $\psi \in C^{\infty}(\bbR)$: puntsgewijs product $\psi \varphi \in \mathcal{D}(\bbR)$
-  :::
-
-  ::: {.voorbeeld nr="9.10"}
-  $(\psi \delta)[\varphi] = \delta[\psi \varphi] = \psi(0)\varphi(0) = \psi(0) \delta[\varphi]$ $\Rightarrow$ "$\psi(x) \delta(x) = \psi(0) \delta(x)$"
-  :::
+::: {.voorbeeld nr="9.10"}
+$(\psi\delta)[\varphi] = \delta[\psi\varphi] = \psi(0)\varphi(0) = \psi(0)\delta[\varphi]$ $\Rightarrow$ "$\psi(x)\delta(x) = \psi(0)\delta(x)$"
+:::
 
 ## Elementaire bewerkingen met distributies
 
 * Afgeleide van een distributie:
+  * Voor reguliere distributie:
+    $$T'_f[\varphi] = T_{f'}[\varphi] = \int_{-\infty}^{+\infty} f'(x)\varphi(x)\,\drm x = -\int f(x)\varphi'(x)\,\drm x = -T_f[\varphi']$$
 
-  * voor reguliere distributie:
-    $$T'_f[\varphi] = T_{f'}[\varphi] = \int_{-\infty}^{+\infty} f'(x)\varphi(x)\,\drm x = - \int f(x) \varphi'(x)\,\drm x = -T_f[\varphi']$$
-
-  ::: {.definitie nr="9.13"}
-  Algemene definitie van de **distributionele afgeleide**:
-  $$\boxed{T'[\varphi] = T[-\varphi']}$$
-  :::
+::: {.definitie nr="9.13"}
+Algemene definitie van de **distributionele afgeleide**:
+$$\boxed{T'[\varphi] = T[-\varphi']}$$
+:::
 
 ## Distributionele afgeleide: voorbeelden {.scrollable}
 
 ::: {.voorbeeld nr="9.11"}
-$f(x) = \abs{x}$: lokaal integreerbaar, niet afleidbaar voor $x=0$
+$f(x) = \abs{x}$: lokaal integreerbaar, niet afleidbaar voor $x = 0$
 \begin{align*}
-T'_f[\varphi] &= T_f[-\varphi'] = -\int_{-\infty}^{+\infty} \abs{x} \varphi'(x)\,\drm x\\
-&= +\int_{-\infty}^{0} x \varphi'(x)\,\drm x - \int_{0}^{+\infty} x \varphi'(x)\,\drm x\\
-&= -\int_{-\infty}^{0} \varphi(x)\,\drm x + \int_{0}^{+\infty} \varphi(x)\,\drm x\\
-&= \int_{-\infty}^{+\infty} (-1 + 2 H(x)) \varphi(x)\,\drm x = T_g[\varphi]
+T'_f[\varphi] &= T_f[-\varphi'] = -\int_{-\infty}^{+\infty}\abs{x}\varphi'(x)\,\drm x = +\int_{-\infty}^0 x\varphi'(x)\,\drm x - \int_0^{+\infty} x\varphi'(x)\,\drm x\\
+&= -\int_{-\infty}^0\varphi(x)\,\drm x + \int_0^{+\infty}\varphi(x)\,\drm x = \int_{-\infty}^{+\infty}\left(-1 + 2H(x)\right)\varphi(x)\,\drm x = T_g[\varphi]
 \end{align*}
-$\Rightarrow$ zelf reguliere distributie met $g(x) = (-1 + 2 H(x))$ (*zwakke afgeleide van $f(x)$*)
+$\Rightarrow$ zelf reguliere distributie met $g(x) = (-1 + 2H(x))$ (*zwakke afgeleide van $f(x)$*)
 :::
 
 ::: {.voorbeeld nr="9.12"}
 $f(x) = H(x)$:
-$$T'_H[\varphi] = -\int_0^{+\infty} \varphi'(x)\,\drm x = \varphi(0) = \delta[\varphi]$$
+$$T'_H[\varphi] = -\int_0^{+\infty}\varphi'(x)\,\drm x = \varphi(0) = \delta[\varphi]$$
 $\Rightarrow$ distributionele afgeleide "$H'(x) = \delta(x)$"
 :::
 
 ## Distributionele afgeleide: voorbeelden
 
 ::: {.voorbeeld nr="9.13"}
-$\delta^{(n)}[\varphi] = \int_{-\infty}^{+\infty} \delta^{(n)}(x) \varphi(x)\,\drm x = (-1)^n \varphi^{(n)}(0)$
+$\delta^{(n)}[\varphi] = \int_{-\infty}^{+\infty}\delta^{(n)}(x)\varphi(x)\,\drm x = (-1)^n\varphi^{(n)}(0)$
 :::
 
-::: {.propositie nr="9.13"}
-Leibniz-regel voor distributionele afgeleide van product met gladde functie:
+::: {.propositie nr="9.14"}
+Leibniz-regel voor de distributionele afgeleide van een product met een gladde functie $\psi$:
+$$\boxed{(\psi T)' = \psi T' + \psi' T}$$
+:::
+
+::: {.bewijs}
 \begin{align*}
-  (\psi T)'[\varphi] &= - (\psi T)[\varphi'] = - T[\psi \varphi'] = -T[(\psi\varphi)' - \psi' \varphi] \nonumber\\
-&= -T[(\psi\varphi)'] + T[\psi'\varphi]  = T'[\psi\varphi] + (\psi' T)[\varphi]\\
-&= (\psi T' + \psi' T)[\varphi].
+(\psi T)'[\varphi] &= -(\psi T)[\varphi'] = -T[\psi\varphi'] = -T[(\psi\varphi)' - \psi'\varphi]\\
+&= -T[(\psi\varphi)'] + T[\psi'\varphi] = T'[\psi\varphi] + (\psi' T)[\varphi] = (\psi T' + \psi' T)[\varphi]
 \end{align*}
 :::
 
 ## Uitgebreid voorbeeld: Cauchy hoofdwaarde {.scrollable}
 
-* $\log\abs{x}$: lokaal integreerbaar (ondanks divergentie), niet afleidbaar bij $x=0$
-
-  voor $x\neq 0$: $\frac{\drm\ }{\drm x} \log\abs{x} = \frac{1}{x}$
-
+* $\log\abs{x}$: lokaal integreerbaar (ondanks divergentie), niet afleidbaar bij $x = 0$\
+  voor $x \neq 0$: $\frac{\drm\ }{\drm x}\log\abs{x} = \frac{1}{x}$
 * Distributionele afgeleide:
-
   \begin{align*}
-  T_f'[\varphi] &= - \int_{-\infty}^{+\infty} \log\abs{x} \varphi'(x)\,\drm x = -\lim_{\epsilon\to 0^+} \int_{\abs{x}\geq \epsilon} \log\abs{x} \varphi'(x)\,\drm x\\
-  &= \lim_{\epsilon\to 0^+} \left[-\log(\epsilon) \varphi(-\epsilon) + \log(\epsilon) \varphi(+\epsilon)\right.\\
-  &\qquad\qquad \left. + \int_{-\infty}^{-\epsilon} \frac{\varphi(x)}{x}\,\drm x + \int_{+\epsilon}^{+\infty} \frac{\varphi(x)}{x}\,\drm x\right]
+  T'_f[\varphi] &= -\int_{-\infty}^{+\infty}\log\abs{x}\varphi'(x)\,\drm x = -\lim_{\epsilon\to 0^+}\int_{\abs{x}\geq\epsilon}\log\abs{x}\varphi'(x)\,\drm x\\
+  &= \lim_{\epsilon\to 0^+}\left[-\log(\epsilon)\varphi(-\epsilon) + \log(\epsilon)\varphi(+\epsilon) + \int_{-\infty}^{-\epsilon}\frac{\varphi(x)}{x}\,\drm x + \int_{+\epsilon}^{+\infty}\frac{\varphi(x)}{x}\,\drm x\right]
   \end{align*}
+  * Tussenwaardestelling: $\exists x \in [-\epsilon, +\epsilon]$ zodat $\varphi(\epsilon) - \varphi(-\epsilon) = \varphi'(x)(2\epsilon)$
+  * $\abs{\varphi(\epsilon) - \varphi(-\epsilon)} \leq 2\epsilon\sup_x\abs{\varphi'(x)} \Rightarrow \lim_{\epsilon\to 0}\log(\epsilon)\big(\varphi(\epsilon) - \varphi(-\epsilon)\big) = 0$
 
-  * tussenwaardestelling: $\exists x \in [-\epsilon,+\epsilon]$ zodat $\varphi(\epsilon) - \varphi(-\epsilon) = \varphi'(x) (2\epsilon)$
+  $$T'_f[\varphi] = \lim_{\epsilon\to 0^+}\left(\int_{-\infty}^{-\epsilon}\frac{\varphi(x)}{x}\,\drm x + \int_{+\epsilon}^{+\infty}\frac{\varphi(x)}{x}\,\drm x\right) = \lim_{\epsilon\to 0^+}\int_\epsilon^{+\infty}\frac{\varphi(x) - \varphi(-x)}{x}\,\drm x$$
 
-  * $\abs{\varphi(\epsilon) - \varphi(-\epsilon)} \leq 2\epsilon \sup_{x} \abs{\varphi'(x)} \Rightarrow \lim_{\epsilon \to 0} \log(\epsilon) \big(\varphi(\epsilon) - \varphi(-\epsilon)\big) = 0$
+## Uitgebreid voorbeeld: Cauchy hoofdwaarde
 
-  \begin{align*}
-    T_f'[\varphi] &= \lim_{\epsilon \to 0^+} \left(\int_{-\infty}^{-\epsilon} \frac{\varphi(x)}{x}\,\drm x + \int_{+\epsilon}^{+\infty}\frac{\varphi(x)}{x}\,\drm x\right)\\
-    &= \lim_{\epsilon\to 0^+} \int_\epsilon^{+\infty} \frac{\varphi(x) - \varphi(-x)}{x}\,\drm x
-  \end{align*}
+Functie $g(x) = \frac{h(x)}{x - b}$ op $I = [a,c]$ met $h$ glad op $I$: eerste-orde pool in $x = b \in (a,c)$
 
-## Uitgebreid voorbeeld: Cauchy hoofdwaarde {.scrollable}
+* Integraal $\int_a^c g(x)\,\drm x$ bestaat niet op standaard (Riemann of Lebesgue) manier: daarvoor moeten $\lim_{\delta\to 0^+}\int_a^{b-\delta} g(x)\,\drm x$ en $\lim_{\epsilon\to 0^+}\int_{b+\epsilon}^c g(x)\,\drm x$ onafhankelijk van elkaar bestaan
 
 ::: {.definitie nr="9.14"}
-Beschouw een functie $g(x)$ op $I=[a,c]$ met een eerste-orde pool in $x=b \in I$: $g(x) = \frac{\varphi(x)}{x-b}$ met $\varphi(x)$ glad voor $x\in I$:
-
-* integraal $\int_a^c g(x)\,\drm x$ bestaat niet op standaard (Riemann of Lebesgue) manier:
-  daarvoor moet gelden dat beide limieten $\lim_{\delta \to 0^+}\int_a^{b-\delta} g(x)\,\drm x$ en $\lim_{\epsilon \to 0^+} \int_{b+\epsilon}^{c} g(x)\,\drm x$ onafhankelijk van elkaar bestaan
-
-* **Cauchy hoofdwaarde**:
-  $$\Pv \int_{a}^{c} g(x)\,\drm x = \lim_{\epsilon \to 0^+} \left[\int_a^{b-\epsilon} g(x)\,\drm x + \int_{b+\epsilon}^{c} g(x)\,\drm x\right]$$
-  bestaat wel
+**Cauchy hoofdwaarde**:
+$$\boxed{\Pv\int_a^c g(x)\,\drm x = \lim_{\epsilon\to 0^+}\left[\int_a^{b-\epsilon} g(x)\,\drm x + \int_{b+\epsilon}^c g(x)\,\drm x\right]}$$
 :::
+
+* Deze limiet bestaat wel: de divergenties links en rechts van $b$ heffen elkaar op
 
 ## Uitgebreid voorbeeld: Cauchy hoofdwaarde
 
 * Conclusie uit de vorige slides:
-
-  $$T'_f[\varphi] = \Pv \int_{-\infty}^{+\infty} \frac{\varphi(x)}{x}\,\drm x$$
-
-  $\Rightarrow$ distributionele afgeleide $(\log\abs{x})' = \Pv \frac{1}{x}$
+  $$T'_f[\varphi] = \Pv\int_{-\infty}^{+\infty}\frac{\varphi(x)}{x}\,\drm x$$
+  $\Rightarrow$ distributionele afgeleide $(\log\abs{x})' = \Pv\frac{1}{x}$
+* Vermenigvuldigen met de gladde functie $x$:
+  $$\left(x\Pv\frac{1}{x}\right)[\varphi] = \Pv\int_{-\infty}^{+\infty}\frac{x\varphi(x)}{x}\,\drm x = \int_{-\infty}^{+\infty}\varphi(x)\,\drm x \quad\Rightarrow\quad x\Pv\frac{1}{x} = 1$$
 
 ## Coördinatentransformatie {.scrollable}
 
+Coördinatentransformatie $\vec{x} = \vec{g}(\vec{y})$ met $\vec{g} : \bbR^d \to \bbR^d$ een gladde bijectie met gladde inverse $\vec{g}^{-1}$
+
+* Binnen integraal (uit H2): $\drm\vec{x} = \abs{\det\mat{J}_{\vec{g}}(\vec{y})}\,\drm\vec{y}$
+* Reguliere distributie geassocieerd aan $f : \bbR^d \to \bbF$:
+  $$(T_f\circ\vec{g})[\varphi] = T_{f\circ\vec{g}}[\varphi] = \int_{\bbR^d} f(\vec{g}(\vec{y}))\varphi(\vec{y})\,\drm\vec{y} = \int_{\bbR^d}\frac{f(\vec{x})\varphi\big(\vec{g}^{-1}(\vec{x})\big)}{\abs{\det\mat{J}_{\vec{g}}(\vec{g}^{-1}(\vec{x}))}}\,\drm\vec{x}$$
+
 ::: {.definitie nr="9.15"}
-**Coördinatentransformatie**: $\vec{x} = \vec{g}(\vec{y})$ met een glad isomorfisme $\vec{g}:\bbR^d \to \bbR^d$ (en dus goed gedefinieerde inverse $\vec{g}^{-1}$)
-
-* binnen integraal (uit H2): $\drm \vec{x} = \abs{\det \mat{J}_{\vec{g}}(\vec{y})}\, \drm \vec{y}$
-
-* reguliere distributie geassocieerd aan $f:\bbR^d \to \bbF$
-
-  \begin{align*}
-  (T_f  \circ \vec{g})[\varphi] &= T_{f \circ g}[\varphi] = \int_{\bbR^d} f(g(\vec{y}))\varphi(\vec{y})\,\drm \vec{y}\\
-  &= \int_{\bbR^d} \frac{f(\vec{x}) \varphi\big(\vec{g}^{-1}(\vec{x})\big)}{\abs{\det \mat{J}_{\vec{g}}(\vec{g}^{-1}(\vec{x}))}}\,\drm \vec{x}
-  \end{align*}
-
-* algemene definitie: $(T \circ \vec{g})[\varphi] = T[\varphi_{\vec{g}}]$ met
-  $$\varphi_{\vec{g}}(\vec{x}) = \frac{1}{\abs{\det \mat{J}_{\vec{g}}(\vec{g}^{-1}(\vec{x}))}} \varphi(\vec{g}^{-1}(\vec{x}))$$
+**Coördinatentransformatie** van een distributie $T$:
+$$\boxed{(T\circ\vec{g})[\varphi] = T[\varphi_{\vec{g}}] \quad\text{met}\quad \varphi_{\vec{g}}(\vec{x}) = \frac{1}{\abs{\det\mat{J}_{\vec{g}}(\vec{g}^{-1}(\vec{x}))}}\varphi(\vec{g}^{-1}(\vec{x}))}$$
 :::
 
 ## Coördinatentransformatie: voorbeelden {.scrollable}
 
 ::: {.voorbeeld nr="9.14"}
-$\vec{x} = \vec{g}(\vec{y}) = s \vec{y}$:
-$(T \circ \vec{g})[\varphi] = (\map{\sigma}_s T)[\varphi] = T[\abs{s}^{-d} (\map{\sigma}_{1/s}\varphi)] = \frac{1}{\abs{s}^d} T[\map{\sigma}_{1/s} \varphi]$
+$\vec{x} = \vec{g}(\vec{y}) = s\vec{y}$ met $s \neq 0$:
+$$(T\circ\vec{g})[\varphi] = (\map{\sigma}_s T)[\varphi] = T\left[\abs{s}^{-d}(\map{\sigma}_{1/s}\varphi)\right] = \frac{1}{\abs{s}^d}T[\map{\sigma}_{1/s}\varphi]$$
 :::
 
 ::: {.voorbeeld nr="9.15"}
-\begin{align*}
-(\delta \circ \vec{g})[\varphi] &= \frac{1}{\abs{\det \mat{J}_g(\vec{g}^{-1}(\vec{0}))}} \varphi(\vec{g}^{-1}(\vec{0}))\\
-&= \frac{1}{\abs{\det \mat{J}_g(\vec{y}^\ast)}} \varphi(\vec{y}^\ast) =  \frac{1}{\abs{\det \mat{J}_g(\vec{y}^\ast)}} \delta_{\vec{y}^\ast}[\varphi]
-\end{align*}
-
-$$\Rightarrow \delta \circ \vec{g} =	\frac{1}{\abs{\det \mat{J}_g(\vec{y}^\ast)}} \delta_{\vec{y}^\ast} = \frac{1}{\abs{\det \mat{J}_g(\vec{y})}}\delta_{\vec{y}^\ast}$$
-met $\vec{y}^\ast$ het nulpunt van $\vec{g}$
+Met $\vec{y}^\ast = \vec{g}^{-1}(\vec{0})$ het nulpunt van $\vec{g}$:
+$$(\delta\circ\vec{g})[\varphi] = \frac{1}{\abs{\det\mat{J}_g(\vec{y}^\ast)}}\varphi(\vec{y}^\ast) \quad\Rightarrow\quad \delta\circ\vec{g} = \frac{1}{\abs{\det\mat{J}_g(\vec{y}^\ast)}}\delta_{\vec{y}^\ast} = \frac{1}{\abs{\det\mat{J}_g(\vec{y})}}\delta_{\vec{y}^\ast}$$
 :::
-
-## Coördinatentransformatie: voorbeelden {.scrollable}
 
 ::: {.voorbeeld nr="9.16"}
-Uitbreiding voor niet-monotone functie $x=g(y)$ in één dimensie:
-
-* splits $g$ in meerdere monotone stukken
-
-* $\int_{-\infty}^{+\infty} \delta(g(x)) \varphi(x)\,\drm x = \sum_{i} \frac{1}{\abs{g'(y^\ast_i)}}\varphi(y^\ast_i)$
-
-  $\Rightarrow \delta(g(x)) = \sum_{i} \frac{1}{\abs{g'(y^\ast_i)}} \delta(y - y^\ast_i)$ met $y^\ast_i$ de verschillende nulpunten van $g$
+Niet-monotone functie $g$ in één dimensie: splits $g$ in monotone stukken
+$$\int_{-\infty}^{+\infty}\delta(g(x))\varphi(x)\,\drm x = \sum_i\frac{\varphi(x_i^\ast)}{\abs{g'(x_i^\ast)}} \quad\Rightarrow\quad \delta(g(x)) = \sum_i\frac{1}{\abs{g'(x_i^\ast)}}\delta(x - x_i^\ast)$$
+met $x_i^\ast$ de nulpunten van $g$; enkel voor enkelvoudige nulpunten, $g'(x_i^\ast) \neq 0$ (bv. $\delta(x^2)$ is niet gedefinieerd)
 :::
 
+## Coördinatentransformatie: voorbeelden
+
 ::: {.voorbeeld nr="9.17"}
-Poolcoördinaten: $x = r \cos \theta, y = r \sin \theta$ $\rightarrow \det \mat{J}(r,\theta) = r$
+Poolcoördinaten: $x = r\cos\theta, y = r\sin\theta$ $\rightarrow \det\mat{J}(r,\theta) = r$
+$$\delta(\vec{r} - \vec{r}_0) = \delta(x - x_0)\delta(y - y_0) = \frac{1}{r}\delta(r - r_0)\delta(\theta - \theta_0) = \frac{1}{r_0}\delta(r - r_0)\delta(\theta - \theta_0)$$
+:::
 
-$$\delta( \vec{r} - \vec{r}_0) = \delta((x-x_0) \vec{e}_x + (y-y_0) \vec{e}_y ) = \delta(x-x_0) \delta(y-y_0)$$
-
-\begin{align*}
-\delta( (r\cos \theta - x_0) \vec{e}_x + (r \sin \theta - y_0)\vec{e}_y) &= \frac{1}{r} \delta(r-r_0) \delta(\theta - \theta_0)\\
-&=\frac{1}{r_0} \delta(r-r_0) \delta(\theta - \theta_0)
-\end{align*}
+::: {.voorbeeld nr="9.18"}
+In de oorsprong ($\det\mat{J} = 0$, $\theta$ onbepaald): uitmiddelen over $\theta$, met $\int_0^{+\infty}\delta(r)\,\drm r = 1$
+$$\delta(\vec{r}) = \frac{1}{2\pi r}\delta(r) \quad (d = 2), \qquad \delta(\vec{r}) = \frac{1}{4\pi r^2}\delta(r) \quad (d = 3)$$
 :::
 
 ## Convergentie van rijen van distributies {.scrollable}
 
 ::: {.definitie nr="9.16"}
-Een rij distributies $(T_n \in \mathcal{D}^\ast(\Omega))_{n\in\bbN_0}$ **convergeert** naar een distributie $T\in \mathcal{D}^\ast(\Omega)$ als voor alle $\varphi \in \mathcal{D}(\Omega)$:
-$$\lim_{n\to \infty} T_n[\varphi] = T[\varphi] \quad \text{(limiet van rij getallen)}$$
+Een rij distributies $(T_n \in \D^\ast(\Omega))_{n\in\bbN_0}$ **convergeert** naar een distributie $T \in \D^\ast(\Omega)$ als voor alle $\varphi \in \D(\Omega)$:
+$$\lim_{n\to\infty}T_n[\varphi] = T[\varphi] \quad \text{(limiet van rij getallen)}$$
 :::
 
-::: {.opmerking nr="9.33"}
-"**weak-$\ast$ convergence**": heel "zwakke" vorm van convergentie (zie onderstaand voorbeeld)
+* "**weak-$\ast$ convergence**": heel "zwakke" vorm van convergentie (zie onderstaand voorbeeld)
+
+::: {.propositie nr="9.15"}
+Eigenschappen: $\lim_{n\to\infty}T'_n = T'$ en $\lim_{n\to\infty}\psi T_n = \psi T$
 :::
-
-::: {.propositie nr="9.14"}
-Eigenschappen:
-
-* $\lim_{n\to\infty} T_n' = T'$
-* $\lim_{n\to \infty} \psi T_n = \psi T$
-:::
-
-## Convergentie van rijen van distributies
 
 ::: {.voorbeeld nr="9.19"}
-$$T_{f_n}[\varphi] = n^3 \int_{-\infty}^{+\infty} \erm^{\irm n x} \varphi(x)\,\drm x = \int_{-\infty}^{+\infty} \frac{\erm^{\irm n x}}{n} \varphi^{(4)}(x)\,\drm x$$
-
-$\Rightarrow \lim_{n \to +\infty} T_{f_n} = 0$
-
-$\Rightarrow$ "$\lim_{n \to +\infty} n^3 \erm^{\irm n x} = 0$"
-
-(dit geldt voor geen enkele andere vorm van convergentie)
+$$T_{f_n}[\varphi] = n^3\int_{-\infty}^{+\infty}\erm^{\irm n x}\varphi(x)\,\drm x = \int_{-\infty}^{+\infty}\frac{\erm^{\irm n x}}{n}\varphi^{(4)}(x)\,\drm x \quad\Rightarrow\quad \lim_{n\to+\infty}T_{f_n} = 0$$
+$\Rightarrow$ "$\lim_{n\to+\infty}n^3\erm^{\irm n x} = 0$" (dit geldt voor geen enkele andere vorm van convergentie)
 :::
 
 ## Sokhotski-Plemelj formule
 
-::: {.stelling nr="9.15" title="Sokhotski–Plemelj"}
+::: {.stelling nr="9.16" title="Sokhotski–Plemelj"}
 Distributionele limiet
-$$\boxed{\lim_{s\to 0^+} \frac{1}{x \pm \irm s} = \Pv\frac{1}{x} \mp \irm \pi \delta(x)}$$
+$$\boxed{\lim_{s\to 0^+}\frac{1}{x \pm \irm s} = \Pv\frac{1}{x} \mp \irm\pi\delta(x)}$$
 :::
 
 ::: {.bewijs}
-* Voor $z=r \erm^{\irm \theta}$ met $\theta \in (-\pi,+\pi)$ (voor alle $z \in \bbC \setminus \bbR_{\leq 0}$):
-
-  complex logaritme $\log(z) = \log(r) + \irm \theta$
-* $\lim_{s\to 0^+} \log(x \pm \irm s) = \log \abs{x} \pm \irm \pi H(-x)$
-
-* $\lim_{s\to 0^+} \log(x \pm \irm s)' = \lim_{s\to 0^+} \frac{1}{x \pm \irm s} = (\log\abs{x} \pm \irm \pi H(-x))'$
+* Voor $z = r\erm^{\irm\theta}$ met $\theta \in (-\pi, +\pi)$ (voor alle $z \in \bbC\setminus\bbR_{\leq 0}$):\
+  complex logaritme $\log(z) = \log(r) + \irm\theta$
+* $\lim_{s\to 0^+}\log(x \pm \irm s) = \log\abs{x} \pm \irm\pi H(-x)$
+* Ook als distributionele limiet
+* Afgeleide en distributionele limiet commuteren (Propositie 9.15):
+  $\lim_{s\to 0^+}\frac{1}{x\pm\irm s} = \left(\log\abs{x} \pm \irm\pi H(-x)\right)' = \Pv\frac{1}{x} \mp \irm\pi\delta(x)$
 :::
 
-## Dirac-rijen
+## Sokhotski-Plemelj formule
+
+![](figures/fig-sokhotski.svg){height="330px" fig-align="center"}
+
+* Reëel deel $\rightarrow$ $\Pv\frac{1}{x}$ (stippellijn: $1/x$); imaginair deel: steeds smallere piek met oppervlakte $-\pi$ $\rightarrow$ $-\pi\delta(x)$
+
+## Toepassing: Dirac-rijen {.scrollable}
 
 ::: {.definitie nr="9.17"}
-**Dirac-rij**: een rij functies $(f_n)_{n \in \bbN_0}$ zodat distributionele limiet $\lim_{n\to\infty} T_{f_n} = \delta$
+**Dirac-rij**: een rij functies $(f_n)_{n\in\bbN_0}$ zodat distributionele limiet $\lim_{n\to\infty}T_{f_n} = \delta$
 :::
 
-::: {.propositie nr="9.16"}
-Gegeven $f \in L^1(\bbR^d)$ zodat $f(\vec{x}) \geq 0$ voor alle $\vec{x}\in\bbR^d$ en $\int_{\bbR^d} f(\vec{x}) \,\drm x = 1$
+::: {.propositie nr="9.17"}
+Gegeven $f \in L^1(\bbR^d)$ met $\int_{\bbR^d}f(\vec{x})\,\drm x = 1$\
+$\Rightarrow$ $f_n = n^d\map{\sigma}_n f$ of dus $f_n(\vec{x}) = n^d f(n\vec{x})$ is Dirac-rij
+:::
 
-$\Rightarrow$ $f_n = n^d \map{\sigma}_n f$ of dus $f_n(\vec{x}) = n^d f(n\vec{x})$ is Dirac-rij (zonder bewijs)
+::: {.bewijs}
+* Met $\int f(\vec{y})\,\drm^d\vec{y} = 1$ en substitutie $\vec{y} = n\vec{x}$:
+  $$T_{f_n}[\varphi] - \varphi(\vec{0}) = \int_{\bbR^d}f(\vec{y})\left(\varphi(\vec{y}/n) - \varphi(\vec{0})\right)\drm^d\vec{y}$$
+  gesplitst in $I_1$ ($\norm{\vec{y}} > A$) en $I_2$ ($\norm{\vec{y}} \leq A$)
+* Met $\abs{\varphi} < M$: $\abs{I_1} \leq 2M\int_{\norm{\vec{y}} > A}\abs{f(\vec{y})}\,\drm^d\vec{y}$ $\rightarrow$ klein voor $A$ groot, onafhankelijk van $n$ ($f \in L^1$)
+* Voor vaste $A$: $\abs{I_2} \leq \sup_{\norm{\vec{y}}\leq A}\abs{\varphi(\vec{y}/n) - \varphi(\vec{0})}\norm{f}_1$ $\rightarrow$ klein voor $n$ groot (continuïteit van $\varphi$)
 :::
 
 ## Dirac-rijen
 
-* Vele voorbeelden die hier en daar in de fysica opduiken:
+::: {.voorbeeld nr="9.20"}
+Blokfunctie:
+$$f(x) = \begin{cases}1, & \abs{x} \leq 1/2\\ 0, & \abs{x} > 1/2\end{cases} \quad\Longrightarrow\quad \delta(x) = \lim_{n\to\infty}\begin{cases}n, & \abs{x} \leq \frac{1}{2n}\\ 0, & \abs{x} > \frac{1}{2n}\end{cases}$$
+:::
 
-  ::: {.voorbeeld nr="9.20"}
-  $$f(x) = \begin{cases}
-   1,&\abs{x} \leq 1/2\\
-   0,&\abs{x} > 1/2
-   \end{cases}\quad \implies \quad \delta(x) = \lim_{n\to\infty} \begin{cases} n,&\abs{x}\leq \frac{1}{2n}\\
-   0,	&\abs{x}> \frac{1}{2n}
-   \end{cases}$$
-  :::
-
-  ::: {.voorbeeld nr="9.21"}
-  * $f(x) = \frac{1}{\sqrt{2\pi}}\erm^{-\frac{x^2}{2}}\quad\implies\quad \delta(x)=\lim_{s\to 0^+} \frac{1}{\sqrt{2\pi} s}\erm^{-\frac{x^2}{2s^2}}$
-  * $f(x) = \frac{1}{\pi} \frac{1}{1+x^2}\quad\implies\quad\delta(x)=\lim_{s \to 0^+} \frac{1}{\pi} \frac{s}{x^2+s^2}$ (Breit-Wigner formule)
-  :::
-
-## Dirac-rijen en Fouriertransformatie {.scrollable}
-
-::: {.voorbeeld nr="9.22"}
-* "Bewijs" van inverse Fouriertransformatie:
-
-  * voor $\varphi(x) \in \mathcal{D}(\bbR)$ en $\widehat{\varphi}(\xi) = \int_{-\infty}^{+\infty} \varphi(y) \erm^{-\irm 2\pi \xi y}\,\drm y$
-
-  * regulariseer inverse Fouriertransformatie
-
-    \begin{align*}
-      &\lim_{s\to 0^+}	\int_{-\infty}^{+\infty} \erm^{+\irm 2\pi \xi x - s\abs{\xi}} \widehat{\varphi}(\xi)\,\drm \xi\\
-      &\qquad = \lim_{s\to 0^+} \int_{-\infty}^{+\infty} \left[\int_{-\infty}^{+\infty} \erm^{\irm 2\pi (x-y) \xi - s \abs{\xi}} \drm \xi\right] \varphi(y)\,\drm y.
-    \end{align*}
+::: {.voorbeeld nr="9.21"}
+Gaussische rij en Breit-Wigner-rij:
+$$f(x) = \frac{1}{\sqrt{2\pi}}\erm^{-\frac{x^2}{2}} \quad\Longrightarrow\quad \delta(x) = \lim_{s\to 0^+}\frac{1}{\sqrt{2\pi}s}\erm^{-\frac{x^2}{2s^2}}$$
+$$f(x) = \frac{1}{\pi}\frac{1}{1 + x^2} \quad\Longrightarrow\quad \delta(x) = \lim_{s\to 0^+}\frac{1}{\pi}\frac{s}{x^2 + s^2}$$
 :::
 
 ## Dirac-rijen en Fouriertransformatie {.scrollable}
 
 ::: {.voorbeeld nr="9.22"}
-* Hierin geldt inderdaad
-
-  \begin{align*}
-    \lim_{s\to 0^+} \int_{-\infty}^{+\infty} \erm^{\irm 2\pi \xi x - s \abs{\xi}}\,\drm \xi &= \lim_{s\to 0^+} \left[ \int_{-\infty}^{0} \erm^{\irm 2\pi \xi x + s \xi}\,\drm \xi + \int_{0}^{+\infty} \erm^{\irm 2\pi \xi x - s\xi}\,\drm \xi\right]\nonumber\\
-    &= \lim_{s\to 0^+} \left[ \frac{1}{\irm (2\pi x) + s} - \frac{1}{\irm (2\pi x) - s}\right]\nonumber\\
-    &= \lim_{s\to 0^+} \left[\frac{2s}{(2\pi x)^2 + s^2}\right] = 2\pi \delta(2\pi x) = \delta(x)
-  \end{align*}
-
-  via Breit-Wigner (laatste lijn) of Sokhotski-Plemelj (op termen uit voorlaatste lijn)
+"Bewijs" van de inverse Fouriertransformatie: voor $\varphi \in \D(\bbR)$ regulariseren we
+$$\lim_{s\to 0^+}\int_{-\infty}^{+\infty}\erm^{\irm 2\pi\xi x - s\abs{\xi}}\widehat{\varphi}(\xi)\,\drm\xi = \lim_{s\to 0^+}\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}\erm^{\irm 2\pi(x - y)\xi - s\abs{\xi}}\,\drm\xi\right]\varphi(y)\,\drm y$$
+met als kern (integralen over $\xi < 0$ en $\xi > 0$ apart)
+\begin{align*}
+\int_{-\infty}^{+\infty}\erm^{\irm 2\pi\xi x - s\abs{\xi}}\,\drm\xi &= \frac{1}{s + \irm 2\pi x} + \frac{1}{s - \irm 2\pi x} = \frac{2s}{(2\pi x)^2 + s^2}\\
+&\to 2\pi\delta(2\pi x) = \delta(x) \quad\text{voor } s\to 0^+
+\end{align*}
+via Breit-Wigner, of via Sokhotski-Plemelj op de twee termen; dus de limiet is $\varphi(x)$
 :::
 
 ## Dirac-rijen en Fouriertransformatie {.scrollable}
 
-Bemerk: voor regularisatie in Fourier-Plancherel constructie:
+Regularisatie in de Fourier-Plancherel constructie:
+$$\lim_{n\to\infty}\int_{-n}^{+n}\widehat{\varphi}(\xi)\erm^{+\irm 2\pi\xi x}\,\drm\xi = \lim_{n\to\infty}\int_{-\infty}^{+\infty}\varphi(y)\left[\int_{-n}^{+n}\erm^{+\irm 2\pi\xi(x - y)}\,\drm\xi\right]\drm y$$
+met als kern
+$$\int_{-n}^{+n}\erm^{+\irm 2\pi\xi(x - y)}\,\drm\xi = \frac{\sin[2\pi n(x - y)]}{\pi(x - y)}$$
 
-* $$\lim_{n \to \infty} \int_{-n}^{+n} \widehat{\varphi}(\xi) \erm^{+\irm 2\pi \xi x}\,\drm \xi = \lim_{n\to \infty} \int_{-\infty}^{+\infty} \varphi(y) \left[\int_{-n}^{+n} \erm^{+\irm 2\pi \xi (x-y)}\,\drm \xi\right]\,\drm y$$
+* Is $f_n(x) = n\sin(2\pi n x)/(\pi n x)$ een Dirac-rij? Niet via Propositie 9.17: $\sin(2\pi x)/(\pi x)$ is niet absoluut integreerbaar
 
-* Kern van de integraal gegeven door
-  \begin{align*}
-  \int_{-n}^{+n} \erm^{+\irm 2\pi \xi (x-y)}\,\drm \xi = \frac{\erm^{+\irm 2\pi n (x-y)} - \erm^{-\irm 2\pi n (x-y)}}{2\pi \irm (x-y)} = \frac{\sin\left[2\pi n  (x-y)\right]}{\pi (x-y)}
-  \end{align*}
+::: {.propositie nr="9.18"}
+Voor elke $s > 0$ is $f_n(x) = \frac{1}{\pi}\frac{\sin(s n x)}{x} = \frac{sn}{\pi}\sinc(snx)$ een Dirac-rij
+:::
 
-  $\Rightarrow$ is $f_n(x) = \frac{\sin(2\pi n x)}{\pi x} = n \frac{\sin(2\pi n x)}{\pi n x}$ een Dirac-rij?
+::: {.opmerking nr="9.37"}
+Voor $s = 2\pi$: $\lim_{n\to\infty}\int_{-n}^{+n}\erm^{\irm 2\pi\xi x}\,\drm\xi = \lim_{n\to\infty}\sin(2\pi n x)/(\pi x) = \delta(x)$
+:::
 
-  Volgt niet uit algemeen resultaat want niet voldaan aan $f_n(x) \geq 0$
+## Dirac-rijen
 
-## Dirac-rijen en Fouriertransformatie
+![](figures/fig-dirac-sequences.svg){height="300px" fig-align="center"}
 
-* Algemeen resultaat (zonder bewijs):
-
-  ::: {.propositie nr="9.17"}
-  $f_n(x) = \frac{1}{\pi} \frac{ \sin( nx)}{x} = \frac{n}{\pi} \sinc(n x)$ is Dirac-rij
-  :::
-
-  ::: {.opmerking nr="9.35"}
-  $\Rightarrow \forall s>0$:
-  $$\lim_{n \to \infty} \frac{1}{\pi} \frac{ \sin( n sx)}{x} = s \lim_{n \to \infty} \frac{1}{\pi} \frac{ \sin( n sx)}{sx} = s \delta(s x) = \delta(x)$$
-  :::
-
-## Reeksen van distributies {.scrollable}
-
-* Herhaling convergentie Fourierreeks
-  $$f_n(x) = \frac{1}{\sqrt{L}} \sum_{k=-n}^{+n} \widehat{f}_k \erm^{\irm \frac{2\pi}{L} k x}$$
-
-  * als $\norm{f}_2^2 = \sum_{k\in\bbZ} \abs{\widehat{f}_k}^2 < \infty$: $\abs{\widehat{f}_k} < \order(1/k^{1/2+\epsilon})$ voor een $\epsilon>0$
-    $$\lim_{n\to \infty} \norm{f_n - f}_2 = 0$$
-
-  * als $\sum_{k\in\bbZ} \abs{\widehat{f}_k} < \infty$: absoluut sommeerbaar: $\abs{\widehat{f}_k} < \order(1/k^{1+\epsilon})$ voor een $\epsilon>0$
-    $$\Rightarrow \text{uniforme convergentie} \lim_{n\to \infty} \sup_{x \in [0,L]} \abs{f_n(x) - f(x)} = 0$$
-    (continuïteit van $f(x)$ is noodzakelijke voorwaarde)
-
-## Reeksen van distributies {.scrollable}
-
-* Voorbeeld: zaagtandfunctie (periodieke extensie van $f(x)=x-\pi$ op $[0,2\pi]$ naar $\bbR$)
-
-  \begin{align*}
-  f(x) &= x-\pi - 2\pi \left\lfloor \frac{x}{2\pi} \right\rfloor\\
-  &=(x-\pi) + \sum_{n=-\infty}^{0} 2\pi H(2\pi n - x) - \sum_{n=1}^{+\infty} 2\pi H(x - 2\pi n)
-  \end{align*}
-
-  $\widehat{f}_0 = 0$ en voor $k \neq 0$:
-
-  \begin{align*}
-  \widehat{f}_k &= \frac{1}{\sqrt{2\pi}} \int_{0}^{2\pi} (x-\pi) \erm^{-\irm k x}\,\drm x\\
-  &= \frac{1}{\sqrt{2\pi}} \left(\left[\frac{(x-\pi)\erm^{-\irm k x}}{-\irm k}\right]_{0}^{2\pi} +\frac{1}{\irm k} \int_{0}^{2\pi} \erm^{-\irm k x}\,\drm x\right)\\
-  &= -\frac{1}{\sqrt{2\pi}} \frac{2 \pi}{\irm k}
-  \end{align*}
-
-  $$\Rightarrow \sum_{\substack{k \in \bbZ\\ k\neq 0}} -\frac{\erm^{\irm k x}}{\irm k} = -\sum_{k =1}^{+\infty} \frac{2\sin(k x)}{k}$$
-  convergeert in $2$-norm maar niet uniform (Gibbs-fenomeen)
+* (a), (b): Gaussische en Breit-Wigner-rijen; (c) $\sin(nx)/(\pi x)$: niet absoluut integreerbaar, oscillerende staarten krimpen niet, maar middelen uit tegen een testfunctie
 
 ## Reeksen van distributies
 
-$f(x) = x-\pi - 2\pi \left\lfloor \frac{x}{2\pi} \right\rfloor =(x-\pi) + \sum_{n=-\infty}^{0} 2\pi H(2\pi n - x) - \sum_{n=1}^{+\infty} 2\pi H(x - 2\pi n)$
+Herhaling: partiële sommen van een Fourierreeks
+$$f_n(x) = \frac{1}{\sqrt{L}}\sum_{k=-n}^{+n}\widehat{f}_k\erm^{\irm\frac{2\pi}{L}kx}$$
 
-* Primitieve:
+* Kwadratisch sommeerbaar, $\sum_{k\in\bbZ}\abs{\widehat{f}_k}^2 < \infty$ (bv. $\abs{\widehat{f}_k} < 1/\abs{k}^{1/2+\epsilon}$):\
+  $\rightarrow$ convergentie in 2-norm, $\lim_{n\to\infty}\norm{f_n - f}_2 = 0$
+* Absoluut sommeerbaar, $\sum_{k\in\bbZ}\abs{\widehat{f}_k} < \infty$ (bv. $\abs{\widehat{f}_k} < 1/\abs{k}^{1+\epsilon}$):\
+  $\rightarrow$ uniforme convergentie, $\lim_{n\to\infty}\sup_{x\in[0,L]}\abs{f_n(x) - f(x)} = 0$ (dus $f$ continu)
+* Met distributionele limieten: veel zwakkere vormen van convergentie
 
-  $$F(x) = \int_{\pi}^{x} f(x)\,\drm x = \frac{1}{2}\left(x-\pi - 2\pi \left\lfloor \frac{x}{2\pi}\right\rfloor\right)^2 = 2 \sum_{k=1}^{+\infty} \frac{\cos(kx)-(-1)^k}{k^2}$$
+## Reeksen van distributies: zaagtandfunctie {.scrollable}
 
-  $\Rightarrow$ uniforme convergentie
+Periodieke extensie van $f(x) = x - \pi$ op $[0, 2\pi[$ (met $L = 2\pi$):
+$$f(x) = x - \pi - 2\pi\left\lfloor\frac{x}{2\pi}\right\rfloor = (x - \pi) + \sum_{n=-\infty}^0 2\pi H(2\pi n - x) - \sum_{n=1}^{+\infty}2\pi H(x - 2\pi n)$$
 
-* Afgeleide: $f$ is afleidbaar voor $x \neq n 2\pi$ met $f'(x) = 1$
+* Fouriercoëfficiënten (partiële integratie): $\widehat{f}_0 = 0$ en $\widehat{f}_k = -\sqrt{2\pi}/(\irm k)$ voor $k \neq 0$
+  $$f(x) = -\sum_{k\neq 0}\frac{\erm^{\irm kx}}{\irm k} = -\sum_{k=1}^{+\infty}\frac{2\sin(kx)}{k}$$
+  $\rightarrow$ convergentie in 2-norm, maar niet uniform (Gibbs-fenomeen)
+* Primitieve: $F(x) = \int_\pi^x f(y)\,\drm y = \frac{1}{2}\left(x - \pi - 2\pi\left\lfloor\frac{x}{2\pi}\right\rfloor\right)^2 = 2\sum_{k=1}^{+\infty}\frac{\cos(kx) - (-1)^k}{k^2}$\
+  $\rightarrow$ continu, coëfficiënten dalen als $1/k^2$: absoluut en dus uniform convergent
+* Afgeleide: $f'(x) = 1$ voor $x \neq n2\pi$, en sprong $-2\pi$ in $x = n2\pi$
 
-## Reeksen van distributies
+## Reeksen van distributies: zaagtandfunctie
 
-* Distributionele afgeleide:
-  $$f'(x) = 1 - \sum_{n\in \bbZ} 2\pi \delta(x - n 2\pi) = - \sum_{\substack{k=-\infty \\ k\neq 0}}^{+\infty} \erm^{\irm k x}$$
-  $$\Rightarrow 2\pi\sum_{n\in \bbZ}  \delta(x - n 2\pi) = \sum_{k=-\infty}^{+\infty} \erm^{\irm k x} \quad (\textbf{Dirac's kam-distributie})$$
+![](figures/fig-sawtooth.svg){height="380px" fig-align="center"}
 
-## Reeksen van distributies {.scrollable}
+* (a)–(c) $F$, $f$ en distributionele afgeleide $f'$, met partiële sommen (stippellijn); (d)–(f) coëfficiënten $\abs{c_k}$ in $\sum_k c_k\erm^{\irm kx}$: elke afgeleide vermenigvuldigt $c_k$ met $\irm k$
 
-* "Bewijst" convergentie Fourierreeks voor $\varphi \in \D([0,2\pi])=\Schw([0,2\pi]) = C^{\infty}([0,2\pi])$:
+## Reeksen van distributies: Dirac's kam
 
+* Distributionele afgeleide van de zaagtand, gelijkgesteld aan de afgeleide Fourierreeks:
+  $$f'(x) = 1 - \sum_{n\in\bbZ}2\pi\delta(x - n2\pi) = -\sum_{k\neq 0}\erm^{\irm kx}$$
+
+$$\boxed{2\pi\sum_{n\in\bbZ}\delta(x - n2\pi) = \sum_{k=-\infty}^{+\infty}\erm^{\irm kx}} \quad \text{(**Dirac's kam-distributie**)}$$
+
+![](figures/fig-dirac-comb.svg){height="230px" fig-align="center"}
+
+## Reeksen van distributies: Dirac's kam
+
+* "Bewijst" convergentie van de Fourierreeks voor gladde periodieke $\varphi$ met periode $2\pi$:
   \begin{align*}
-  \frac{1}{\sqrt{2\pi}} \sum_{k \in \bbZ} \widehat{\varphi}_k \erm^{\irm k x}  &= \frac{1}{2\pi} \sum_{k \in \bbZ} \left[\int_{0}^{2\pi} \varphi(y) \erm^{\irm k (x - y)}\,\drm y \right]\\
-  &= \int_{0}^{2\pi} \varphi(y) \sum_{n\in \bbZ} \delta(x - y - n 2\pi)\,\drm y = \varphi(x)
+  \frac{1}{\sqrt{2\pi}}\sum_{k\in\bbZ}\widehat{\varphi}_k\erm^{\irm kx} &= \frac{1}{2\pi}\sum_{k\in\bbZ}\left[\int_0^{2\pi}\varphi(y)\erm^{\irm k(x - y)}\,\drm y\right]\\
+  &= \int_0^{2\pi}\varphi(y)\sum_{n\in\bbZ}\delta(x - y - n2\pi)\,\drm y = \varphi(x)
   \end{align*}
-
-* Polynomiaal stijgende Fourierreeks:
-  $$\sum_{k=-\infty}^{+\infty} (\irm k)^p \erm^{\irm k x} = 2\pi \sum_{n \in \bbZ} \delta^{(p)}(x - 2\pi n)$$
+* Ook polynomiaal stijgende coëfficiënten $\widehat{T}_k = \order(\abs{k}^p)$ krijgen een betekenis, bv.
+  $$\sum_{k=-\infty}^{+\infty}(\irm k)^p\erm^{\irm kx} = 2\pi\sum_{n\in\bbZ}\delta^{(p)}(x - 2\pi n)$$
 
 ## Fouriertransformatie van distributies {.scrollable}
 
-* Reguliere distributie met $f \in L^1(\bbR) \subspace L^1_{\text{loc}}(\bbR)$:
+Reguliere distributie met $f \in L^1(\bbR) \subspace L^1_{\mathrm{loc}}(\bbR)$: we verwachten $\widehat{T}_f = T_{\widehat{f}}$
+\begin{align*}
+\widehat{T}_f[\varphi] &= \int_{-\infty}^{+\infty}\widehat{f}(x)\varphi(x)\,\drm x = \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}f(y)\erm^{-\irm 2\pi xy}\varphi(x)\,\drm x\,\drm y\\
+&= \int_{-\infty}^{+\infty}f(y)\widehat{\varphi}(y)\,\drm y = T_f[\widehat{\varphi}]
+\end{align*}
 
-  \begin{align*}
-    \widehat{T}_f[\varphi] = T_{\widehat{f}}[\varphi] &= \int_{-\infty}^{+\infty} \widehat{f}(x) \varphi(x)\,\drm x\\
-    &= \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} f(y) \erm^{-\irm 2 \pi x y} \varphi(x)\,\drm x \,\drm y \\
-    &= \int_{-\infty}^{+\infty} f(y) \widehat{\varphi}(y)\,\drm y = T_f[\widehat{\varphi}]
-  \end{align*}
-
-* Algemene definitie?
-  * enkel als $\widehat{\varphi}$ ook een testfunctie is
-
-  ::: {.opmerking nr="9.19"}
-  Voor $\varphi(x)$ met compacte drager is $\widehat{\varphi}(\xi)$ analytisch en kan het geen compacte drager hebben: $\widehat{\varphi}\not\in \mathcal{D}(\bbR)$
-  :::
-
-## Fouriertransformatie van distributies
-
-* Voor $\varphi \in \mathcal{S}(\bbR)$: $\widehat{\varphi}\in \mathcal{S}(\bbR)$ $\Rightarrow$ we beperken ons tot distributies in $\mathcal{S}^\ast(\bbR)$
+* Veralgemening $\widehat{T}[\varphi] = T[\widehat{\varphi}]$ vereist dat ook $\widehat{\varphi}$ een testfunctie is
+  * $\varphi \in \D(\bbR)$: $\widehat{\varphi} \notin \D(\bbR)$ (Opmerking 9.22) $\rightarrow$ niet mogelijk voor alle $T \in \D^\ast(\bbR)$
+  * $\varphi \in \Schw(\bbR)$: $\widehat{\varphi} \in \Schw(\bbR)$ (Propositie 9.12) $\rightarrow$ distributies op $\Schw(\bbR)$
+* Daarvoor nodig: wanneer convergeert een rij testfuncties in $\Schw(\bbR)$?
 
 ::: {.definitie nr="9.18"}
-We moeten nog bespreken wat **convergentie** $\lim_{n\to \infty} \varphi_n = \varphi$ **in $\mathcal{S}(\bbR)$** betekent:
-$$\lim_{n \to \infty} \sup_{x \in \bbR} \abs{ x^k \frac{\drm^l\ }{\drm x^l} (\varphi_n(x) - \varphi(x)) } = 0 \quad \text{voor alle } k, l \in \bbN$$
+**Convergentie in $\Schw(\bbR)$**: $\varphi_n \to \varphi$ als $x^k\varphi_n^{(l)}(x) \to x^k\varphi^{(l)}(x)$ uniform convergeert voor alle $k, l \in \bbN$:
+$$\boxed{\lim_{n\to\infty}\sup_{x\in\bbR}\abs{x^k\frac{\drm^l\ }{\drm x^l}\left(\varphi_n(x) - \varphi(x)\right)} = 0}$$
 :::
 
 ## Getemperde distributies {.scrollable}
 
-::: {.opmerking nr="9.37"}
-Met grotere ruimte van testfuncties en bijbehorende convergentiemaat:
-kleinere verzameling continue lineaire functionalen $\mathcal{S}^\ast(\bbR) \subspace \mathcal{D}^\ast(\bbR)$
+::: {.definitie nr="9.19"}
+**Getemperde distributies** $\Schw^\ast(\bbR)$: continue lineaire functionalen $T : \Schw(\bbR) \to \bbF$, d.w.z.
+$$\boxed{\lim_{n\to\infty}T[\varphi_n] = T\left[\lim_{n\to\infty}\varphi_n\right]}$$
+voor elke rij testfuncties $(\varphi_n)_{n\in\bbN_0}$ die convergeert in $\Schw(\bbR)$
 :::
 
-* Welke distributies zitten er in $\mathcal{S}^\ast(\bbR)$?
+::: {.opmerking nr="9.39"}
+Grotere ruimte van testfuncties $\D(\bbR) \subspace \Schw(\bbR)$ $\rightarrow$ kleinere ruimte van distributies $\Schw^\ast(\bbR) \subspace \D^\ast(\bbR)$
+:::
 
-  ::: {.opmerking nr="9.38"}
-  Reguliere distributies $T_f$ met $f$ die niet "te snel" stijgt:
+::: {.opmerking nr="9.40"}
+Reguliere distributie $T_f \in \Schw^\ast(\bbR)$ enkel als $f$ niet "te snel" stijgt: bv. $f \in L^1(\bbR)$, of lokaal integreerbaar met $f(x) = \order(\abs{x}^p)$; maar niet $f(x) = \erm^x$ of $\erm^{x^2}$
+:::
 
-  * er moet gelden, voor grote $\abs{x}$: $f(x) < \order(\abs{x}^p)$ voor een bepaalde $p \in \bbN$
-  * $f(x) = \exp(x)$ of $f(x) =\exp(x^2)$ definieert geen reguliere distributie in $\mathcal{S}^\ast(\bbR)$
-  :::
+::: {.opmerking nr="9.41"}
+Singuliere distributies in $\Schw^\ast(\bbR)$: Dirac delta en zijn afgeleiden, $\Pv\frac{1}{x}$ (afgeleide van $\log\abs{x}$, die trager dan elke macht stijgt)
+:::
 
-  ::: {.opmerking nr="9.39"}
-  Singuliere distributies:
+## Getemperde distributies: bewerkingen
 
-  * bevat Dirac delta en zijn afgeleiden
-  * bevat $\Pv \frac{1}{x}$ (als afgeleide van $\log \abs{x}$ die trager dan elke macht stijgt)
-  :::
+* Distributionele afgeleide blijft welgedefinieerd: $T' \in \Schw^\ast(\bbR)$ voor $T \in \Schw^\ast(\bbR)$
 
-## Getemperde distributies
-
-::: {.definitie nr="9.19"}
-$\rightarrow$ **Getemperde distributies** (niet te snel stijgend)
+::: {.definitie nr="9.20"}
+**Product** met gladde $\psi$, als $\psi$ en al zijn afgeleiden hoogstens polynomiaal stijgen:
+$$\boxed{(\psi T)[\varphi] = T[\psi\varphi]}$$
 :::
 
 ::: {.definitie nr="9.21"}
-Algemene definitie van de **Fouriertransformatie** van $T \in \mathcal{S}^\ast(\bbR)$, voor $\varphi \in \mathcal{S}(\bbR)$:
-$$\boxed{\widehat{T}[\varphi] = T[\widehat{\varphi}]}$$
+**Fouriertransformatie** van $T \in \Schw^\ast(\bbR)$:
+$$\boxed{\widehat{T}[\varphi] = T[\widehat{\varphi}] \quad\text{voor alle } \varphi \in \Schw(\bbR)}$$
 :::
 
 ## Fouriertransformatie van getemperde distributies {.scrollable}
-
-Voorbeelden:
 
 ::: {.voorbeeld nr="9.23"}
 $\widehat{\delta_a}[\varphi] = \delta_a[\widehat{\varphi}] = \widehat{\varphi}(a) = T_{\erm^{-\irm 2\pi a x}}[\varphi]$ $\Rightarrow$ "$\widehat{\delta}_a(x) = \erm^{-\irm 2\pi a x}$" en "$\widehat{\delta}(x) = 1$"
 :::
 
 ::: {.voorbeeld nr="9.24"}
-$\widehat{T'} = J \widehat{T}$ met $J:\xi \mapsto \irm 2\pi \xi$ en dus $\widehat{H'} = \widehat{\delta} = 1 = J \widehat{H}$
+$\widehat{T'} = J\widehat{T}$ met $J : \xi \mapsto \irm 2\pi\xi$ en dus $\widehat{H'} = \widehat{\delta} = 1 = J\widehat{H}$
 
-* daaruit volgt niet dat $\widehat{H}(\xi) = 1/(\irm 2\pi \xi)$
-
-* als (distributionele) limiet: $H(x) = \lim_{s \to 0^+} \erm^{-s x} H(x)$
-
+* Daaruit volgt niet dat $\widehat{H}(\xi) = 1/(\irm 2\pi\xi)$
+* Als (distributionele) limiet: $H(x) = \lim_{s\to 0^+}\erm^{-sx}H(x)$
   \begin{align*}
-    \widehat{H}(\xi) &= \lim_{s\to 0^+} \int_{-\infty}^{+\infty} \erm^{-s x} H(x) \erm^{-\irm 2\pi \xi x}\,\drm x = \lim_{s\to 0^+} \int_0^{+\infty} \erm^{-(s + \irm 2\pi \xi) x}\,\drm x \nonumber\\
-    &= \lim_{s\to 0^+} \frac{1}{s + \irm 2\pi \xi} = -\irm \lim_{s\to 0^+} \frac{1}{2\pi \xi - \irm s} = -\frac{\irm}{2\pi} \Pv\frac{1}{\xi} + \frac{1}{2} \delta(\xi).
+  \widehat{H}(\xi) &= \lim_{s\to 0^+}\int_{-\infty}^{+\infty}\erm^{-sx}H(x)\erm^{-\irm 2\pi\xi x}\,\drm x = \lim_{s\to 0^+}\int_0^{+\infty}\erm^{-(s + \irm 2\pi\xi)x}\,\drm x\\
+  &= \lim_{s\to 0^+}\frac{1}{s + \irm 2\pi\xi} = -\irm\lim_{s\to 0^+}\frac{1}{2\pi\xi - \irm s} = -\frac{\irm}{2\pi}\Pv\frac{1}{\xi} + \frac{1}{2}\delta(\xi)
   \end{align*}
-
-  (compatibel met $(J \widehat{H})(\xi)=1$ want $\xi \delta(\xi) = 0$ en $\xi \Pv \frac{1}{\xi} = 1$)
+  (compatibel met $(J\widehat{H})(\xi) = 1$ want $\xi\delta(\xi) = 0$ en $\xi\Pv\frac{1}{\xi} = 1$)
 :::
 
 ::: {.voorbeeld nr="9.25"}
-$\widehat{\mathrm{sgn}}(\xi) = \frac{1}{2}(\widehat{H}(x) - \widehat{H}(-x)) = -\frac{\irm}{2\pi} \Pv \frac{1}{x}$ (gevolg van voorgaande)
-:::
-
-## Poisson sommatieformule {.scrollable}
-
-::: {.stelling nr="9.18" title="Poisson sommatieformule"}
-Voor $\varphi \in \Schw(\bbR)$ (gladde functie die sneller dan elke macht van $\abs{x}$ daalt) geldt
-$$\boxed{\sum_{n \in \bbZ} \varphi(n) = \sum_{k \in \bbZ} \widehat{\varphi}(k)}$$
-:::
-
-::: {.bewijs}
-* Start van Dirac's kamdistributie:
-  $\sum_{n\in\bbZ} \delta(x - n)  = \sum_{k\in \bbZ} \erm^{\irm 2\pi k x}$
-* herken $\widehat{\delta_k}(\xi) = \erm^{-\irm 2\pi k \xi}$
-  $\Rightarrow \sum_{n\in\bbZ} \delta(x - n)  = \sum_{k\in \bbZ} \widehat{\delta_k}(x)$
-
-  of dus $\sum_{n\in \bbZ} \delta_n = \sum_{k \in \bbZ} \widehat{\delta}_k$
-
-* toegepast op testfunctie:
-  $$\sum_{n \in \bbZ} \varphi(n)= \sum_{n\in \bbZ} \delta_n[\varphi] = \sum_{k \in \bbZ} \widehat{\delta}_k[\varphi] = \sum_{k \in \bbZ} \widehat{\varphi}(k)$$
+$\widehat{\sgn}(\xi) = \widehat{H}(\xi) - \widehat{H}(-\xi) = -\frac{\irm}{\pi}\Pv\frac{1}{\xi}$ (gevolg van voorgaande)
 :::
 
 ## Poisson sommatieformule
 
+::: {.stelling nr="9.19" title="Poisson sommatieformule"}
+Voor $\varphi \in \Schw(\bbR)$ geldt
+$$\boxed{\sum_{n\in\bbZ}\varphi(n) = \sum_{k\in\bbZ}\widehat{\varphi}(k)}$$
+:::
+
+::: {.bewijs}
+* Start van Dirac's kamdistributie: $\sum_{n\in\bbZ}\delta(x - n) = \sum_{k\in\bbZ}\erm^{\irm 2\pi kx}$
+* Herken $\widehat{\delta_k}(\xi) = \erm^{-\irm 2\pi k\xi}$ $\Rightarrow$ (met $k \to -k$) $\sum_{n\in\bbZ}\delta_n = \sum_{k\in\bbZ}\widehat{\delta}_k$
+* Toegepast op testfunctie: $\sum_{n\in\bbZ}\varphi(n) = \sum_{n\in\bbZ}\delta_n[\varphi] = \sum_{k\in\bbZ}\widehat{\delta}_k[\varphi] = \sum_{k\in\bbZ}\widehat{\varphi}(k)$
+:::
+
 ::: {.voorbeeld nr="9.26"}
-Toegepast op Gaussische distributie:
-$$\frac{1}{\sqrt{2\pi} \sigma} \sum_{n\in \bbZ} \erm^{-\frac{n^2}{2\sigma^2}} = \sum_{k\in \bbZ} \erm^{-2 \pi^2 \sigma^2 k^2}$$
-als ene som snel convergeert ($\sigma$ groot of klein) convergeert andere traag
+Gaussische distributie: $\frac{1}{\sqrt{2\pi}\sigma}\sum_{n\in\bbZ}\erm^{-\frac{n^2}{2\sigma^2}} = \sum_{k\in\bbZ}\erm^{-2\pi^2\sigma^2k^2}$: als de ene som snel convergeert ($\sigma$ groot of klein), convergeert de andere traag
 :::
 
 ## Distributies en convoluties? {.scrollable}
 
-Voor reguliere distributies geassocieerd aan $f,g \in L^1(\bbR)$: $f \ast g \in L^1(\bbR)$
-
+Voor reguliere distributies geassocieerd aan $f, g \in L^1(\bbR)$: $f \ast g \in L^1(\bbR)$
 \begin{align*}
-	(T_f \ast T_g)[\varphi] &= T_{f \ast g}[\varphi] = \int_{-\infty}^{+\infty} (f \ast g)(x) \varphi(x)\,\drm x \\
-  &= \int_{-\infty}^{+\infty} \drm y  \int_{-\infty}^{+\infty} \drm x f(x-y) g(y) \varphi(x) \\
-	&= \int_{-\infty}^{+\infty} \drm y  \int_{-\infty}^{+\infty} \drm x f(x) g(y) \varphi(x+y)\\
-	&= \int_{-\infty}^{+\infty} g(y) T_f[\map{\tau}_{-y} \varphi] = T_g[\psi]\\
-	&\qquad \text{met}\ \psi(y) = T_f[\map{\tau}_{-y} \varphi] = (\map{\tau}_y T_f)[\varphi]\\
-	&= \int_{-\infty}^{+\infty} f(x) T_g[\map{\tau}_{-x} \varphi] = T_f[\chi]\\
-	&\qquad \text{met}\ \chi(x) = T_g[\map{\tau}_{-x} \varphi] = (\map{\tau}_x T_g)[\varphi]
+(T_f \ast T_g)[\varphi] &= T_{f\ast g}[\varphi] = \int_{-\infty}^{+\infty}(f\ast g)(x)\varphi(x)\,\drm x\\
+&= \int_{-\infty}^{+\infty}\drm y\int_{-\infty}^{+\infty}\drm x\, f(x - y)g(y)\varphi(x)\\
+&= \int_{-\infty}^{+\infty}\drm y\int_{-\infty}^{+\infty}\drm x\, f(x)g(y)\varphi(x + y)\\
+&= \int_{-\infty}^{+\infty}g(y)T_f[\map{\tau}_{-y}\varphi] = T_g[\psi] \;\text{met}\; \psi(y) = T_f[\map{\tau}_{-y}\varphi] = (\map{\tau}_y T_f)[\varphi]\\
+&= \int_{-\infty}^{+\infty}f(x)T_g[\map{\tau}_{-x}\varphi] = T_f[\chi] \;\text{met}\; \chi(x) = T_g[\map{\tau}_{-x}\varphi] = (\map{\tau}_x T_g)[\varphi]
 \end{align*}
 
 $\rightarrow$ algemene definitie? vereist dat $\psi$ of $\chi$ nog steeds een testfunctie is
 
 ::: {.voorbeeld nr="9.27"}
-$f(x) = x$, $\varphi(x) = \erm^{-x^2} \in \Schw(\bbR)$: $\psi(y) = \int_{-\infty}^{+\infty} x \erm^{-(x+y)^2}\,\drm x = -y \sqrt{\pi}$
-
-$\rightarrow$ geen testfunctie in $\Schw(\bbR)$
-:::
-
-## Compacte distributies {.scrollable}
-
-::: {.definitie nr="9.22"}
-* "**Drager** van een distributie" $T$: gesloten verzameling $K \subseteq \Omega$ zodat $T[\varphi] =0$ voor alle $\varphi$ met $\mathrm{supp}(\varphi) \subseteq \Omega \setminus K$
-
-  * reguliere distributie: $\mathrm{supp}(T_f) = \mathrm{supp}(f)$
-  * $\mathrm{supp}(\delta^{(n)}) = \{0\}$
-  * $\mathrm{supp}(\Pv\frac{1}{x}) = \bbR$
-
-* Als $K$ compacte deelverzameling is van $\Omega$: **compacte distributie**
-
-  (compacte distributies komen overeen met $\mathcal{E}^\ast(\Omega)$)
+$f(x) = x$, $\varphi(x) = \erm^{-x^2} \in \Schw(\bbR)$: $\psi(y) = \int_{-\infty}^{+\infty}x\erm^{-(x + y)^2}\,\drm x = -y\sqrt{\pi}$ $\rightarrow$ geen testfunctie in $\Schw(\bbR)$
 :::
 
 ## Compacte distributies
 
-* Voor $S$ een compacte distributie en $\varphi$ een testfunctie in $\D(\bbR)$ of $\Schw(\bbR)$ is $\psi:y \mapsto (\map{\tau}_y S)[\varphi]$ opnieuw een testfunctie in $\D(\bbR)$ of $\Schw(\bbR)$ (zonder bewijs)
-
-::: {.definitie nr="9.23"}
-**Convoluties** kunnen worden gedefinieerd tussen één (getemperde) distributie $T \in \D^{\ast}(\bbR)$ of $\Schw^\ast(\bbR)$ en één compacte distributie $S$ als
-$$(S \ast T)[\varphi] = T[ y \mapsto (\map{\tau}_y S)[\varphi]]$$
+::: {.definitie nr="9.22"}
+De **drager** van een distributie $T$ is $\mathrm{supp}(T) = \Omega\setminus U$, met $U$ de grootste open verzameling zodat $T[\varphi] = 0$ voor alle $\varphi$ met $\mathrm{supp}(\varphi) \subseteq U$.\
+Als $\mathrm{supp}(T)$ compact is, is $T$ een **compacte distributie**.
 :::
 
-## Convoluties van distributies: voorbeelden {.scrollable}
+Voorbeelden: $\mathrm{supp}(T_f) = \mathrm{supp}(f)$, $\mathrm{supp}(\delta^{(n)}) = \{0\}$ (compact), $\mathrm{supp}\left(\Pv\frac{1}{x}\right) = \bbR$
+
+## Convoluties van distributies {.scrollable}
+
+Voor $S$ compact en $\varphi \in \D(\bbR)$ of $\Schw(\bbR)$ is $\psi : y \mapsto (\map{\tau}_y S)[\varphi]$ opnieuw een testfunctie in $\D(\bbR)$ of $\Schw(\bbR)$
+
+::: {.definitie nr="9.23"}
+**Convolutie** van een (getemperde) distributie $T \in \D^\ast(\bbR)$ of $\Schw^\ast(\bbR)$ met een compacte distributie $S$:
+$$\boxed{(S \ast T)[\varphi] = T\left[y \mapsto (\map{\tau}_y S)[\varphi]\right]}$$
+:::
 
 ::: {.voorbeeld nr="9.29"}
-\begin{align*}
-(\delta_a \ast T)[\varphi] &= T[y \mapsto (\map{\tau}_y\delta_a)[\varphi]] = T[y\mapsto \delta_{a+y}[\varphi]] = T[y \mapsto \varphi(y+a)]\\
-&= T[\map{\tau}_{-a} \varphi] = (\map{\tau}_{a} T)[\varphi]
-\end{align*}
-
+$(\delta_a \ast T)[\varphi] = T[y \mapsto \delta_{a+y}[\varphi]] = T[y \mapsto \varphi(y + a)] = T[\map{\tau}_{-a}\varphi] = (\map{\tau}_a T)[\varphi]$\
 $\Rightarrow$ $\delta$ is "neutraal element" voor convolutie
 :::
 
 ::: {.voorbeeld nr="9.30"}
-$$(\delta' \ast T)[\varphi] = T[y \mapsto \delta'_y[\varphi]] = T[y\mapsto (-\varphi'(y))] = - T[\varphi'] = T'[\varphi]$$
-
-en dus $\delta^{(n)} \ast T = T^{(n)}$
+$(\delta' \ast T)[\varphi] = T[y \mapsto \delta'_y[\varphi]] = T[y \mapsto (-\varphi'(y))] = -T[\varphi'] = T'[\varphi]$\
+$\Rightarrow$ $\delta^{(n)} \ast T = T^{(n)}$
 :::
 
 ::: {.voorbeeld nr="9.31"}
-Niet noodzakelijk associatief:
-$$1 \ast (\delta' \ast H) = 1 \ast H' = 1 \ast \delta = 1 \quad\text{versus}\quad (1 \ast \delta') \ast H = 0 \ast H = 0$$
+Niet noodzakelijk associatief:\
+$1 \ast (\delta' \ast H) = 1 \ast H' = 1 \ast \delta = 1$ versus $(1 \ast \delta') \ast H = 0 \ast H = 0$
 :::
 
-## Convoluties van distributies: voorbeelden {.scrollable}
+## Toepassing: lineaire systemen en impulsrespons {.scrollable}
 
-::: {.propositie nr="9.19"}
-Lineair systeem: $u = \map{A} \varphi$ met $\map{A}$ een lineaire operator op $\D(\bbR)$ die bovendien **translatie-invariant** is: $\map{\tau}_a \map{A} = \map{A}\map{\tau}_a$
-
-* $\varphi(t) = (\varphi \ast \delta)(t) = \int_{-\infty}^{+\infty} \varphi(s) \delta(t - s) \,\drm s$
-* $u(t) = (\map{A} \varphi)(t)$
-  \begin{align*}
-  &= \int_{-\infty}^{+\infty} \varphi(s)  (\map{A} \delta_s) (t) \,\drm s = \int_{-\infty}^{+\infty} \varphi(s) (\map{A} \map{\tau}_s \delta)(t) \,\drm s\\
-  &= \int_{-\infty}^{+\infty} \varphi(s) (\map{\tau}_s \map{A} \delta)(t) \,\drm s = \int_{-\infty}^{+\infty} \varphi(s) h(t - s) \,\drm s
-  \end{align*}
-
-$\Rightarrow h(t)=\map{A}\delta(t)$ is **impulsrespons**
-
-(komt overeen met Greense functie als $\map{A}=\map{G}$ of dus $\map{L} x = u$)
+::: {.propositie nr="9.20"}
+Voor een lineair systeem $u = \map{A}\varphi$ met $\map{A}$ een lineaire operator op $\D(\bbR)$ die bovendien **translatie-invariant** is ($\map{\tau}_a\map{A} = \map{A}\map{\tau}_a$) geldt
+$$\boxed{u = h \ast \varphi \quad\text{met}\quad h = \map{A}\delta}$$
+met $h$ de **impulsrespons**
 :::
+
+::: {.bewijs}
+Met $\varphi(t) = (\varphi \ast \delta)(t) = \int_{-\infty}^{+\infty}\varphi(s)\delta(t - s)\,\drm s$ volgt
+\begin{align*}
+u(t) = (\map{A}\varphi)(t) &= \int_{-\infty}^{+\infty}\varphi(s)(\map{A}\delta_s)(t)\,\drm s = \int_{-\infty}^{+\infty}\varphi(s)(\map{A}\map{\tau}_s\delta)(t)\,\drm s\\
+&= \int_{-\infty}^{+\infty}\varphi(s)(\map{\tau}_s\map{A}\delta)(t)\,\drm s = \int_{-\infty}^{+\infty}\varphi(s)h(t - s)\,\drm s
+\end{align*}
+:::
+
+Impulsrespons = Greense functie als $\map{A} = \map{G}$, of dus $\map{L}u = \varphi$ (zie H10)
 
 # Fourieranalyse herbekeken
 
@@ -1043,8 +999,8 @@ $\Rightarrow h(t)=\map{A}\delta(t)$ is **impulsrespons**
 
 Tot dusver: Fouriertransformaties gedefinieerd voor functies $f$ met domein
 
-* $\{0,\ldots,N-1\} = \bbZ / (N \bbZ) \cong \bbZ_N$: discrete Fouriertransformatie (DFT) in H7
-* $[0,L] \cong \bbR/(L \bbZ) \cong \mathbb{T}^{(1)}_L$: Fourierreeks (H8)
+* $\{0, \ldots, N-1\} = \bbZ/(N\bbZ) \cong \bbZ_N$: discrete Fouriertransformatie (DFT) in H7
+* $[0, L] \cong \bbR/(L\bbZ) \cong \bbT^{(1)}_L$: Fourierreeks (H8)
 * $\bbR$: Fouriertransformatie (H9)
 
 ## Types Fouriertransformaties
@@ -1053,199 +1009,159 @@ We kunnen ook een Fouriertransformatie definiëren voor functies $f$ met domein
 
 ::: {.definitie nr="9.25"}
 $\bbZ$: **discrete "tijd" Fouriertransformatie** (DTFT):
-
-$$
-  \widehat{f}(\xi) = \sum_{j \in \bbZ} f_j \erm^{-\irm 2\pi \xi j} \quad\leftrightarrow\quad f_j = \int_{0}^{1} \widehat{f}(\xi) \erm^{+\irm 2\pi \xi j}\,\drm \xi
-$$
-
-met frequentie $\xi \in [0,1]$ of, meer gebruikelijk, met hoekfrequentie $\omega \in [-\pi,+\pi]$
-
-$$
-  \widehat{f}(\omega) = \frac{1}{\sqrt{2\pi}} \sum_{j \in \bbZ} f_j \erm^{-\irm \omega j} \quad\leftrightarrow\quad f_j = \frac{1}{\sqrt{2\pi}}\int_{0}^{2\pi} \widehat{f}(\omega) \erm^{+\irm \omega j}\,\drm \omega
-$$
+$$\boxed{\widehat{f}(\xi) = \sum_{j\in\bbZ}f_j\erm^{-\irm 2\pi\xi j} \quad\leftrightarrow\quad f_j = \int_0^1\widehat{f}(\xi)\erm^{+\irm 2\pi\xi j}\,\drm\xi}$$
+met frequentie $\xi \in [0,1]$ of, meer gebruikelijk, met hoekfrequentie $\omega \in [-\pi, +\pi]$
+$$\boxed{\widehat{f}(\omega) = \frac{1}{\sqrt{2\pi}}\sum_{j\in\bbZ}f_j\erm^{-\irm\omega j} \quad\leftrightarrow\quad f_j = \frac{1}{\sqrt{2\pi}}\int_0^{2\pi}\widehat{f}(\omega)\erm^{+\irm\omega j}\,\drm\omega}$$
 :::
 
-## Types Fouriertransformaties {.scrollable}
-
-::: {.opmerking nr="9.47"}
+::: {.opmerking nr="9.48"}
 Convergentie van DTFT is volledig analoog aan Fourierreeks (beide zijn gerelateerd via omwisselen interpretatie van origineel en Fourierbeeld)
 :::
 
-* Samengevat:
+## Types Fouriertransformaties: samenvatting
 
-
-| $\dom(f)$         | Voorwaartse transformatie                                                                                     | Inverse transformatie                                                                           | $\dom(\widehat{f})$ |
-|-------------------|--------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|---------------------|
-| $\bbZ/(N\bbZ)$    | $\widehat{f}_k = \frac{1}{\sqrt{N}} \sum_{j \in \bbZ_N} f_j \erm^{-\irm \frac{2\pi}{N} k j}$           | $f_j= \frac{1}{\sqrt{N}} \sum_{k \in \bbZ_N} \widehat{f}_k \erm^{+\irm \frac{2\pi}{N} k j}$ | $\bbZ/(N\bbZ)$      |
-| $\bbR / (L \bbZ)$ | $\widehat{f}_k = \frac{1}{\sqrt{L}} \int_{\mathbb{T}_L} f(x) \erm^{-\irm \frac{2\pi}{L}  k x}\,\drm x$ | $f(x)= \frac{1}{\sqrt{L}} \sum_{k \in \bbZ} \widehat{f}_k \erm^{+\irm \frac{2\pi}{L} k x}$  | $\bbZ$              |
-| $\bbZ$            | $\widehat{f}(\xi) =  \sum_{j \in \bbZ} f_j \erm^{-\irm 2\pi \xi j}$                                    | $f_j =  \int_{\mathbb{T}_1} \widehat{f}(\xi) \erm^{+\irm 2\pi \xi j}\,\drm \xi$             | $\bbR/\bbZ$         |
-| $\bbR$            | $\widehat{f}(\xi) =  \int_{\bbR} f(x) \erm^{-\irm 2\pi \xi  x}\,\drm x$                                | $f(x) =  \int_{\bbR} \widehat{f}(\xi) \erm^{+\irm 2\pi \xi  x}\,\drm \xi$                   | $\bbR$              |
-
+| $\mathrm{dom}(f)$ | Voorwaartse transformatie | Inverse transformatie | $\mathrm{dom}(\widehat{f})$ |
+|:-:|:-:|:-:|:-:|
+| $\bbZ/(N\bbZ)$ | $\widehat{f}_k = \frac{1}{\sqrt{N}}\sum_{j\in\bbZ_N}f_j\erm^{-\irm\frac{2\pi}{N}kj}$ | $f_j = \frac{1}{\sqrt{N}}\sum_{k\in\bbZ_N}\widehat{f}_k\erm^{+\irm\frac{2\pi}{N}kj}$ | $\bbZ/(N\bbZ)$ |
+| $\bbR/(L\bbZ)$ | $\widehat{f}_k = \frac{1}{\sqrt{L}}\int_{\bbT_L}f(x)\erm^{-\irm\frac{2\pi}{L}kx}\,\drm x$ | $f(x) = \frac{1}{\sqrt{L}}\sum_{k\in\bbZ}\widehat{f}_k\erm^{+\irm\frac{2\pi}{L}kx}$ | $\bbZ$ |
+| $\bbZ$ | $\widehat{f}(\xi) = \sum_{j\in\bbZ}f_j\erm^{-\irm 2\pi\xi j}$ | $f_j = \int_{\bbT_1}\widehat{f}(\xi)\erm^{+\irm 2\pi\xi j}\,\drm\xi$ | $\bbR/\bbZ$ |
+| $\bbR$ | $\widehat{f}(\xi) = \int_\bbR f(x)\erm^{-\irm 2\pi\xi x}\,\drm x$ | $f(x) = \int_\bbR\widehat{f}(\xi)\erm^{+\irm 2\pi\xi x}\,\drm\xi$ | $\bbR$ |
 
 ## Fouriertransformaties relateren {.scrollable}
 
-* Functie $f$ met domein $[0,L]$ heeft Fourierreeks $f(x) = \frac{1}{\sqrt{L}} \sum_{k\in \bbZ} \widehat{f}_k \erm^{+\irm \frac{2\pi}{L} k x}$
-
+* Functie $f$ met domein $[0, L]$ heeft Fourierreeks $f(x) = \frac{1}{\sqrt{L}}\sum_{k\in\bbZ}\widehat{f}_k\erm^{+\irm\frac{2\pi}{L}kx}$
 * Twee mogelijke uitbreidingen naar een functie op $\bbR$:
-
-  * $f^{\text{(triv)}}(x) = \begin{cases} f(x), &x \in [0,L]\\ 0,& x \not\in [0,L]\end{cases}$ $\quad \Rightarrow$ $\widehat{f}_k = \frac{1}{\sqrt{L}} \widehat{f}^{\text{(triv)}}(k/L)$ voor alle $k \in \bbZ$.
-
-  * $f^{\text{(per)}}(x) = f(x \mod L)$ (dit is wat de Fourierreeks vanzelf doet)
-
-    $\Rightarrow$ $f^{\text{(per)}}$ is niet absoluut integreerbaar en heeft dus geen Fouriertransformatie in de klassieke zin
-
+  * $f^{(\mathrm{triv})}(x) = \begin{cases}f(x), & x \in [0,L]\\ 0, & x \notin [0,L]\end{cases}$ $\quad\Rightarrow$ $\widehat{f}_k = \frac{1}{\sqrt{L}}\widehat{f}^{(\mathrm{triv})}(k/L)$ voor alle $k \in \bbZ$.
+  * $f^{(\mathrm{per})}(x) = f(x \bmod L)$ (dit is wat de Fourierreeks vanzelf doet)\
+    $\Rightarrow$ $f^{(\mathrm{per})}$ is niet absoluut integreerbaar en heeft dus geen Fouriertransformatie in de klassieke zin\
     $\Rightarrow$ in de distributionele zin:
-
     \begin{align*}
-    \widehat{f}^{\text{(per)}}(\xi) &= \frac{1}{\sqrt{L}} \sum_{k \in \bbZ} \widehat{f}_k \int_{-\infty}^{+\infty} \erm^{-\irm 2\pi \left(\xi - \frac{k}{L} \right) x}\,\drm x\\
-    &=  \frac{1}{\sqrt{L}} \sum_{k \in \bbZ} \widehat{f}_k \delta\left(\xi - \frac{k}{L}\right) = \frac{1}{L} \sum_{k \in \bbZ} \widehat{f}^{\text{(triv)}}(k/L) \delta\left(\xi-\frac{k}{L}\right)
+    \widehat{f}^{(\mathrm{per})}(\xi) &= \frac{1}{\sqrt{L}}\sum_{k\in\bbZ}\widehat{f}_k\int_{-\infty}^{+\infty}\erm^{-\irm 2\pi\left(\xi - \frac{k}{L}\right)x}\,\drm x\\
+    &= \frac{1}{\sqrt{L}}\sum_{k\in\bbZ}\widehat{f}_k\,\delta\left(\xi - \frac{k}{L}\right) = \frac{1}{L}\sum_{k\in\bbZ}\widehat{f}^{(\mathrm{triv})}(k/L)\,\delta\left(\xi - \frac{k}{L}\right)
     \end{align*}
-
-## Fouriertransformaties relateren
-
-* Analoog voor $f$ met domein $\bbZ_N$ en zijn uitbreiding naar $\bbZ$
-
-  * discrete Fouriertransformatie: $f_j = \frac{1}{\sqrt{N}}\sum_{k \in \bbZ_N} \widehat{f}_k \erm^{+\irm\frac{2\pi}{N}k j}$
-
-  * Relatie tussen DFT van $f$ en DTFT van triviale uitbreiding naar $\bbZ$: $f^{(\text{triv})}_j = 0$ voor $j \not \in \{0,\ldots,N-1\}$
-
-    $$\widehat{f}_k = \frac{1}{\sqrt{N}} \widehat{f}^{\text{(triv)}}(k/N),\quad \forall k \in \bbZ_{N}$$
 
 ## Fouriertransformaties relateren {.scrollable}
 
-* Analoog voor $f$ met domein $\bbZ_N$ en zijn uitbreiding naar $\bbZ$
+Analoog voor $f$ met domein $\bbZ_N$, met DFT $f_j = \frac{1}{\sqrt{N}}\sum_{k\in\bbZ_N}\widehat{f}_k\erm^{+\irm\frac{2\pi}{N}kj}$, en zijn uitbreidingen naar $\bbZ$:
 
-  * Relatie met DTFT van periodieke uitbreiding naar $\bbZ$:
-
-    \begin{align*}
-      \widehat{f}^{\text{(per)}}(\xi) &= \frac{1}{\sqrt{N}}\sum_{k \in \bbZ_N} \widehat{f}_k \sum_{j \in \bbZ} \erm^{-\irm 2\pi \left(\xi - \frac{k}{N}\right)j}\\
-      &= \frac{1}{\sqrt{N}}\sum_{k \in \bbZ_N} \widehat{f}_k  \sum_{m \in \bbZ} \delta\left(\xi - \frac{k}{N} - m\right) \\
-      &= \frac{1}{N}\sum_{k \in \bbZ_N} \widehat{f}^{\text{(triv)}}(k/N)  \sum_{m \in \bbZ} \delta\left(\xi - \frac{k}{N} - m\right)
-    \end{align*}
-
-    $\rightarrow$ DTFT beeld $\widehat{f}^{\text{(per)}}(\xi)$ is zelf periodiek met periode $1$:
-
-    daarvoor zorgt de som over $m$ (Dirac's kamdistributie)
+* Triviale uitbreiding ($f_j^{(\mathrm{triv})} = 0$ voor $j \notin \{0, \ldots, N-1\}$): $\widehat{f}_k = \frac{1}{\sqrt{N}}\widehat{f}^{(\mathrm{triv})}(k/N)$ voor alle $k \in \bbZ_N$
+* Periodieke uitbreiding:
+  \begin{align*}
+  \widehat{f}^{(\mathrm{per})}(\xi) &= \frac{1}{\sqrt{N}}\sum_{k\in\bbZ_N}\widehat{f}_k\sum_{j\in\bbZ}\erm^{-\irm 2\pi\left(\xi - \frac{k}{N}\right)j} = \frac{1}{\sqrt{N}}\sum_{k\in\bbZ_N}\widehat{f}_k\sum_{m\in\bbZ}\delta\left(\xi - \frac{k}{N} - m\right)\\
+  &= \frac{1}{N}\sum_{k\in\bbZ_N}\widehat{f}^{(\mathrm{triv})}(k/N)\sum_{m\in\bbZ}\delta\left(\xi - \frac{k}{N} - m\right)
+  \end{align*}
+  $\rightarrow$ DTFT-beeld $\widehat{f}^{(\mathrm{per})}(\xi)$ is zelf periodiek met periode $1$: daarvoor zorgt de som over $m$ (Dirac's kamdistributie)
 
 ## Sampling en Shannon-Nyquisttheorema {.scrollable}
 
-::: {.propositie nr="9.20"}
-Beschouw functie $f(x)$ voor $x \in \bbR$, en zijn samples $F_j = f(j \epsilon)$ voor $j \in \bbZ$
-
-* DTFT van samples $F_j$ kan gerelateerd worden aan FT van $f(x)$:
-
-  \begin{align*}
-  \widehat{F}(\chi) &= \sum_{j\in \bbZ} F_j \erm^{-\irm 2\pi \chi j} = \sum_{j\in \bbZ} \left(\int_{\bbR} \widehat{f}(\xi) \erm^{+\irm 2\pi \xi x_j}\,\drm \xi\right) \erm^{-\irm 2\pi \chi j} \\
-  &= \int_{\bbR} \widehat{f}(\xi) \left[\sum_{j\in \bbZ} \erm^{\irm 2\pi (\xi \epsilon-\chi)j}\right]\,\drm \xi\\
-  &= \int_{\bbR} \widehat{f}(\xi) \left[\sum_{n \in \bbZ} \delta(\xi \epsilon - \chi -n )\right]\,\drm \xi \\
-  &= \sum_{n \in \bbZ} \frac{1}{\epsilon} \widehat{f}\left(\frac{\chi}{\epsilon} - \frac{n}{\epsilon}\right)
-  \end{align*}
+::: {.propositie nr="9.21"}
+Beschouw een voldoende reguliere functie $f(x)$ voor $x \in \bbR$ (bv. $f \in \Schw(\bbR)$), en zijn samples $F_j = f(x_j)$ met $x_j = j\epsilon$ voor $j \in \bbZ$. De DTFT van de samples is
+$$\boxed{\widehat{F}(\chi) = \frac{1}{\epsilon}\sum_{n\in\bbZ}\widehat{f}\left(\frac{\chi - n}{\epsilon}\right)}$$
 :::
 
-## Sampling en Shannon-Nyquisttheorema {.scrollable}
+::: {.bewijs}
+\begin{align*}
+\widehat{F}(\chi) &= \sum_{j\in\bbZ}F_j\erm^{-\irm 2\pi\chi j} = \sum_{j\in\bbZ}\left(\int_\bbR\widehat{f}(\xi)\erm^{+\irm 2\pi\xi x_j}\,\drm\xi\right)\erm^{-\irm 2\pi\chi j}\\
+&= \int_\bbR\widehat{f}(\xi)\left[\sum_{n\in\bbZ}\delta(\xi\epsilon - \chi - n)\right]\drm\xi = \frac{1}{\epsilon}\sum_{n\in\bbZ}\widehat{f}\left(\frac{\chi + n}{\epsilon}\right)
+\end{align*}
+met de Poisson-sommatieformule $\sum_{j\in\bbZ}\erm^{\irm 2\pi yj} = \sum_{n\in\bbZ}\delta(y - n)$ (en $n \to -n$)
+:::
+
+## Sampling en Shannon-Nyquisttheorema
 
 ::: {.definitie nr="9.26"}
-$f$ heeft een **gelimiteerde bandbreedte** met maximale frequentie $\Xi$ als $\mathrm{supp}(\widehat{f}) \subseteq [-\Xi,+\Xi]$
+$f$ heeft een **gelimiteerde bandbreedte** met maximale frequentie $\Xi$ als $\mathrm{supp}(\widehat{f}) \subseteq [-\Xi, +\Xi]$
 :::
 
-::: {.gevolg nr="9.21"}
-Als $f$ een gelimiteerde bandbreedte heeft met maximale frequentie $\Xi$, en gesampled wordt met een samplefrequentie $1/\epsilon > 2 \Xi$ (**Nyquistfrequentie**), dan kan $\widehat{f}$ exact gereconstrueerd worden uit de DTFT $\widehat{F}$ van de samples $F_j=f(j\epsilon)$ via
-$$
-  \widehat{f}(\xi) = \begin{cases}
-    \epsilon \widehat{F}(\epsilon\xi),&\abs{\xi} \leq \frac{1}{2\epsilon}\\
-    0,&\abs{\xi} > \frac{1}{2\epsilon}
-  \end{cases}.
-$$
+::: {.gevolg nr="9.22"}
+Als $f$ een gelimiteerde bandbreedte heeft met maximale frequentie $\Xi$, en gesampled wordt met een samplefrequentie $1/\epsilon$ groter dan de **Nyquistfrequentie** $2\Xi$, dan kan $\widehat{f}$ exact gereconstrueerd worden uit de DTFT $\widehat{F}$ van de samples $F_j = f(j\epsilon)$ via
+$$\boxed{\widehat{f}(\xi) = \begin{cases}\epsilon\widehat{F}(\epsilon\xi), & \abs{\xi} \leq \frac{1}{2\epsilon}\\ 0, & \abs{\xi} > \frac{1}{2\epsilon}\end{cases}}$$
 :::
 
-## Sampling en Shannon-Nyquisttheorema {.scrollable}
+## Sampling en Shannon-Nyquisttheorema
 
-::: {.propositie nr="9.22"}
-Als we een functie $f$ op $\bbR$ uit zijn samples $F_j = f(j \epsilon)$ reconstrueren via de **Whittaker–Shannon interpolatieformule**:
-
-$$f^{\text{(rec)}}(x) = \sum_{j \in \bbZ} F_j \sinc\left(\pi \frac{x - j\epsilon}{\epsilon}\right) \quad \text{(met } \sinc(x) = \sin(x)/x\text{)}$$
-
+::: {.propositie nr="9.23"}
+Als we een functie $f$ op $\bbR$ uit zijn samples $F_j = f(j\epsilon)$ reconstrueren via de **Whittaker–Shannon interpolatieformule**:
+$$f^{(\mathrm{rec})}(x) = \sum_{j\in\bbZ}F_j\sinc\left(\pi\frac{x - j\epsilon}{\epsilon}\right) \quad \text{(met } \sinc(x) = \sin(x)/x\text{)}$$
 dan geldt
-$$\widehat{f}^{\text{(rec)}}(\xi) = H\left(\frac{1}{2\epsilon}-\abs{\xi}\right) \sum_{n \in \bbZ} \widehat{f}\left(\xi - \frac{n}{\epsilon}\right)$$
-
-$\rightarrow$ de reconstructie is exact als $f$ bandgelimiteerd is met frequentie $\Xi < \frac{1}{2\epsilon}$
-
+$$\boxed{\widehat{f}^{(\mathrm{rec})}(\xi) = H\left(\frac{1}{2\epsilon} - \abs{\xi}\right)\sum_{n\in\bbZ}\widehat{f}\left(\xi - \frac{n}{\epsilon}\right)}$$
+$\rightarrow$ de reconstructie is exact als $f$ bandgelimiteerd is met frequentie $\Xi < \frac{1}{2\epsilon}$\
 $\rightarrow$ indien $f$ niet bandgelimiteerd: aliasing / moirépatronen
 :::
 
-## Translaties {.scrollable}
+## Sampling en Shannon-Nyquisttheorema
 
-::: {.definitie nr="9.27"}
+![](figures/fig-sampling.svg){height="430px" fig-align="center"}
+
+::: {style="font-size: 80%;"}
+Boven: $\epsilon = 0.4$, kopieën overlappen niet en reconstructie is exact. Onder: $\epsilon = 0.8$, kopieën overlappen en de reconstructie wijkt af van $f$ (aliasing).
+:::
+
+## Sampling: aliasing en moirépatronen
+
+* Frequentie $\xi$ en $\xi - n/\epsilon$ geven dezelfde samples: $\erm^{\irm 2\pi(\xi - n/\epsilon)j\epsilon} = \erm^{\irm 2\pi\xi j\epsilon}$\
+  $\rightarrow$ frequenties boven $1/(2\epsilon)$ worden gereconstrueerd als een lagere frequentie
+
+![](figures/fig-moire.svg){height="290px" fig-align="center"}
+
+* (a) $\cos(2\pi\, 0.9\, x)$ gesampled met $\epsilon = 1$: zelfde samples als $\cos(2\pi\, 0.1\, x)$
+* (b), (c) concentrische ringen met frequentie die naar buiten toe stijgt; grof gesampled ontstaan valse ringpatronen (moiré)
+
+# Translaties en homogeniteit
+
+(niet te kennen: enkel in de advanced versie van de nota's)
+
+## Translaties
+
+::: {.definitie}
 **Translaties** voor functies op $\bbR$ of $\bbZ$:
 
-* $(\map{\tau}_a f)(x) = f(x-a)$ of $(\map{\tau}_m f)_j = f_{j-m}$
-* translaties vormen een Abelse groep: $(\bbR,+)$ of $(\bbZ,+)$
-
-  $\map{\tau}_0 = \idmap$, $\map{\tau}_a \map{\tau}_b = \map{\tau}_b \map{\tau}_a = \map{\tau}_{a+b}$, $\map{\tau}_a \map{\tau}_{-a} = \idmap$
-
-* voor functies op $\bbR/(L\bbZ)$ of $\bbZ/(N\bbZ)\cong \bbZ_N$: bijkomende voorwaarde:
-
+* $(\map{\tau}_a f)(x) = f(x - a)$ of $(\map{\tau}_m f)_j = f_{j-m}$
+* Translaties vormen een Abelse groep: $(\bbR, +)$ of $(\bbZ, +)$\
+  $\map{\tau}_0 = \idmap$, $\map{\tau}_a\map{\tau}_b = \map{\tau}_b\map{\tau}_a = \map{\tau}_{a+b}$, $\map{\tau}_a\map{\tau}_{-a} = \idmap$
+* Voor functies op $\bbR/(L\bbZ)$ of $\bbZ/(N\bbZ) \cong \bbZ_N$: bijkomende voorwaarde:\
   $\map{\tau}_L = \idmap$ of $\map{\tau}_N = \idmap$
 :::
 
-::: {.definitie nr="9.28"}
+## Translatie-invariante operatoren {.scrollable}
+
+::: {.definitie}
 **Translatie-invariante operatoren**: $\map{A}\map{\tau} = \map{\tau}\map{A}$
 :::
 
-::: {.voorbeeld nr="9.32"}
-Op functies op $\{0,\ldots,N-1\} \cong \bbZ_N$: circulante matrices
+::: {.voorbeeld}
+Op functies op $\{0, \ldots, N-1\} \cong \bbZ_N$: circulante matrices
 :::
 
-## Translaties {.scrollable}
+* Op functies op $\bbR$ of $[0, L] \cong \bbR/(L\bbZ)$:
 
-* Op functies op $\bbR$ of $[0,L] \cong \bbR/(L\bbZ)$:
-
-  ::: {.voorbeeld nr="9.33"}
+  ::: {.voorbeeld}
   Afgeleide operator $\map{D}$:
-  $$(\map{D}\map{\tau}_a f)(x) = \frac{\drm\ }{\drm x} f(x-a) = f'(x-a) = (\map{\tau}_a f')(x)= (\map{\tau}_a \map{D} f)(x)$$
+  $$(\map{D}\map{\tau}_a f)(x) = \frac{\drm\ }{\drm x}f(x - a) = f'(x - a) = (\map{\tau}_a f')(x) = (\map{\tau}_a\map{D}f)(x)$$
   :::
 
-  ::: {.voorbeeld nr="9.34"}
-  Integraaloperator $\map{A}$: als integraalkern van de vorm $A(x,y) = a(x-y)$ is
-  $$(\map{A}f)(x) = \int A(x,y)f(y)\,\drm y = \int a(x-y) f(y)\,\drm y = (a \ast f)(x)$$
+  ::: {.voorbeeld}
+  Integraaloperator $\map{A}$: als integraalkern van de vorm $A(x, y) = a(x - y)$ is
+  $$(\map{A}f)(x) = \int A(x, y)f(y)\,\drm y = \int a(x - y)f(y)\,\drm y = (a \ast f)(x)$$
   :::
 
 ## Eigenfuncties van translaties {.scrollable}
 
-* $\commutator{\map{A}}{\map{\tau}_a}=\zeromap$ en alle $\commutator{\map{\tau}_a}{\map{\tau}_b} = \zeromap$ (Abelse groep)
-
-  $\rightarrow$ hebben $\tau_a$ voor alle $a$ en $\map{A}$ gezamenlijke eigenfuncties? zijn ze gelijktijdig "diagonaliseerbaar"?
-
-* $(\map{\tau}_a f)(x) = f(x-a) = \lambda_a f(x)$:
-  * zonder voorwaarde op de functieruimte: $f(x) = \exp(s x)$ en $\lambda_a = \exp(s a)$ voor alle $s \in \bbC$ (startpunt voor Laplacetransformatie: zie cursus Complexe Analyse)
-
-  * voor functies op $[0,L] \cong \bbR/(L\bbZ)$:
-
-    $\map{\tau}_L = \idmap \implies \exp(s L) = 1 \implies s = \irm \frac{2\pi}{L}k$ voor $k \in \bbZ$
-    * eigenfuncties $\exp(\irm \frac{2\pi}{L} k x)$ vormen basis als we ons beperken tot $L^2([0,L])$
-
-  * voor $L^2(\bbR)$:
-    * de functies $\psi_s(x) = \exp(s x)$ zijn nooit normaliseerbaar en dus niet in $L^2(\bbR)$
-    * de functies $\exp(\irm 2\pi \xi x - \epsilon \abs{x})$ zitten  (voor $\epsilon>0$) in $L^2(\bbR)$ en vormen benaderende eigenvectoren (continu spectrum)
+* $\commutator{\map{A}}{\map{\tau}_a} = \zeromap$ en alle $\commutator{\map{\tau}_a}{\map{\tau}_b} = \zeromap$ (Abelse groep)\
+  $\rightarrow$ hebben $\map{\tau}_a$ voor alle $a$ en $\map{A}$ gezamenlijke eigenfuncties? zijn ze gelijktijdig "diagonaliseerbaar"?
+* Eigenwaardevergelijking $(\map{\tau}_a f)(x) = f(x - a) = \lambda_a f(x)$:
+  * Zonder voorwaarde op de functieruimte: $f(x) = \exp(sx)$ en $\lambda_a = \exp(sa)$ voor alle $s \in \bbC$ (startpunt voor Laplacetransformatie: zie cursus Complexe Analyse)
+  * Op $[0, L] \cong \bbR/(L\bbZ)$: $\map{\tau}_L = \idmap \Longrightarrow \exp(sL) = 1 \Longrightarrow s = \irm\frac{2\pi}{L}k$ voor $k \in \bbZ$; de eigenfuncties $\exp\left(\irm\frac{2\pi}{L}kx\right)$ vormen een basis van $L^2([0, L])$
+  * Op $L^2(\bbR)$: $\exp(sx)$ is nooit normaliseerbaar; $\exp(\irm 2\pi\xi x - \epsilon\abs{x}) \in L^2(\bbR)$ (voor $\epsilon > 0$) zijn benaderende eigenvectoren (continu spectrum)
 
 ## Eigenfuncties van translaties {.scrollable}
 
-* $(\map{\tau}_n f)_j = f_{j-n} = \lambda_n f_j$:
-  * zonder voorwaarde op de rijruimte: $f_j = \exp(s j)$ en $\lambda_n = \exp(s n)$
-  * keuzes $s$ en $s + \irm 2\pi k$ voor $k \in \bbZ$ leiden tot zelfde $\lambda_n$ voor alle $n$
+* Eigenwaardevergelijking $(\map{\tau}_n f)_j = f_{j-n} = \lambda_n f_j$:
+  * Zonder voorwaarde op de rijruimte: $f_j = \exp(sj)$ en $\lambda_n = \exp(sn)$; $s$ en $s + \irm 2\pi k$ ($k \in \bbZ$) geven dezelfde $\lambda_n$, dus $\imag(s) \in (-\pi, +\pi]$; vaak $f_j = z^j$ met $z = \erm^s$: startpunt voor Z-transformatie
+  * Op $\bbZ_N$: $\map{\tau}_N = \idmap \Longrightarrow s = \irm\frac{2\pi}{N}k$ met $k \in \bbZ_N$
+  * Kwadratisch sommeerbare rijen: $s = \irm 2\pi\xi$ met $\xi \in [0, 1)$ (continu spectrum)
 
-    $\Rightarrow \imag(s) \in (-\pi,+\pi]$
-
-    vaak geschreven als $f_j = z^j$ met $z = \erm^s$: startpunt voor Z-transformatie
-
-  * voor functies op $\bbZ_N$: $\map{\tau}_N = \idmap \implies s = \irm \frac{2\pi}{N} k$ met $k \in \bbZ_N$
-  * voor kwadratisch integreerbare functies:
-
-    $s = \irm 2\pi \xi$ met $\xi \in [0,1)$ (continu spectrum)
-
-## Eigenfuncties van translaties
-
-::: {.opmerking nr="9.59"}
+::: {.opmerking}
 Pontryagin dualiteit:
 
 * Discreet versus continu in origineel domein: onbegrensd versus begrensd (compact) in Fourierdomein
@@ -1254,27 +1170,18 @@ Pontryagin dualiteit:
 
 ## Fouriertransformaties en translatie-invariante operatoren {.scrollable}
 
-* We weten al: DFT diagonaliseert circulante matrices
+We weten al: DFT diagonaliseert circulante matrices
 
-::: {.voorbeeld nr="9.35"}
+::: {.voorbeeld}
 Voor afgeleide-operator:
-$$\map{F}(\map{D}f)(\xi) = \map{F}(f')(\xi)= 2\pi \irm \xi \widehat{f}(\xi) = \map{M}_{2\pi \irm \xi} (\map{F}f)(\xi)$$
-
-$\Rightarrow$ $\map{F}\map{D}\map{F}^\dagger = \map{M}_{2\pi \irm \xi}$ (multiplicatie-operator op Fourierbeeld)
+$$\map{F}(\map{D}f)(\xi) = \map{F}(f')(\xi) = 2\pi\irm\xi\widehat{f}(\xi) = \map{M}_{2\pi\irm\xi}(\map{F}f)(\xi) \quad\Rightarrow\quad \map{F}\map{D}\map{F}^\dagger = \map{M}_{2\pi\irm\xi}$$
 :::
 
-::: {.voorbeeld nr="9.36"}
+::: {.voorbeeld}
 Voor translatie-invariante integraaloperator:
-$$\map{F}(\map{A} f)(\xi) = \map{F}(a \ast f)(\xi) = \widehat{a}(\xi) \widehat{f}(\xi) = \map{M}_{\widehat{a}(\xi)} (\map{F}f)(\xi)$$
-
-$\Rightarrow$ $\map{F}\map{A}\map{F}^\dagger = \map{M}_{\widehat{a}(\xi)}$ (multiplicatie-operator op Fourierbeeld)
+$$\map{F}(\map{A}f)(\xi) = \map{F}(a \ast f)(\xi) = \widehat{a}(\xi)\widehat{f}(\xi) = \map{M}_{\widehat{a}(\xi)}(\map{F}f)(\xi) \quad\Rightarrow\quad \map{F}\map{A}\map{F}^\dagger = \map{M}_{\widehat{a}(\xi)}$$
 :::
 
-## Fouriertransformaties en translatie-invariante operatoren
-
-::: {.opmerking nr="9.61"}
-Translatie-invariante differentiaaloperatoren EN integraaloperatoren worden door Fouriertransformatie omgezet in multiplicatie-operatoren ($\approx$ diagonaal):
-
-* eenvoudig te inverteren
-* Fouriertransformatie om Greense functie te berekenen
+::: {.opmerking}
+Translatie-invariante differentiaaloperatoren EN integraaloperatoren worden door Fouriertransformatie omgezet in multiplicatie-operatoren ($\approx$ diagonaal) op het Fourierbeeld: eenvoudig te inverteren, bv. om een Greense functie te berekenen
 :::
