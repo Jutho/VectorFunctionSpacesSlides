@@ -25,8 +25,6 @@ date: "11/17/2026"
 * Verband tussen verschillende types Fouriertransformaties
   * DFT, Fourierreeks, Fouriertransformatie en discrete-tijd-Fouriertransformatie
   * Sampling: Shannon-Nyquisttheorema, aliasing en moirépatronen
-* Translaties en homogeniteit (niet te kennen)
-  * Fouriertransformaties diagonaliseren translatie-invariante operatoren
 
 # Terugblik: H5, H7 en H8
 
@@ -143,10 +141,9 @@ $\rightarrow$ $\widehat{f}$ is niet absoluut integreerbaar: is de inverse Fourie
 
 ## Fouriertransformatie: voorbeelden
 
-![](figures/fig-fourier-pairs.svg){height="300px" fig-align="center"}
+![](figures/fig-fourier-pairs.svg){height="460px" fig-align="center"}
 
-* Boxfunctie $\leftrightarrow$ $\sinc$ (Voorbeeld 9.3), Gaussische functie $\leftrightarrow$ Gaussische functie (Voorbeeld 9.2)
-* Halveer de breedte van $f$ $\Rightarrow$ breedte van $\widehat{f}$ verdubbelt (schaaleigenschap, Propositie 9.2)
+Halveer de breedte van $f$ $\Rightarrow$ breedte van $\widehat{f}$ verdubbelt (schaaleigenschap, Propositie 9.2)
 
 ## Fouriertransformatie: eigenschappen {.scrollable}
 
@@ -1005,10 +1002,10 @@ Tot dusver: Fouriertransformaties gedefinieerd voor functies $f$ met domein
 
 ## Types Fouriertransformaties
 
-We kunnen ook een Fouriertransformatie definiëren voor functies $f$ met domein
+We kunnen ook een Fouriertransformatie definiëren voor functies $f$ met domein $\bbZ$
 
 ::: {.definitie nr="9.25"}
-$\bbZ$: **discrete "tijd" Fouriertransformatie** (DTFT):
+**Discrete "tijd" Fouriertransformatie** (DTFT):
 $$\boxed{\widehat{f}(\xi) = \sum_{j\in\bbZ}f_j\erm^{-\irm 2\pi\xi j} \quad\leftrightarrow\quad f_j = \int_0^1\widehat{f}(\xi)\erm^{+\irm 2\pi\xi j}\,\drm\xi}$$
 met frequentie $\xi \in [0,1]$ of, meer gebruikelijk, met hoekfrequentie $\omega \in [-\pi, +\pi]$
 $$\boxed{\widehat{f}(\omega) = \frac{1}{\sqrt{2\pi}}\sum_{j\in\bbZ}f_j\erm^{-\irm\omega j} \quad\leftrightarrow\quad f_j = \frac{1}{\sqrt{2\pi}}\int_0^{2\pi}\widehat{f}(\omega)\erm^{+\irm\omega j}\,\drm\omega}$$
@@ -1106,82 +1103,3 @@ Boven: $\epsilon = 0.4$, kopieën overlappen niet en reconstructie is exact. Ond
 
 * (a) $\cos(2\pi\, 0.9\, x)$ gesampled met $\epsilon = 1$: zelfde samples als $\cos(2\pi\, 0.1\, x)$
 * (b), (c) concentrische ringen met frequentie die naar buiten toe stijgt; grof gesampled ontstaan valse ringpatronen (moiré)
-
-# Translaties en homogeniteit
-
-(niet te kennen: enkel in de advanced versie van de nota's)
-
-## Translaties
-
-::: {.definitie}
-**Translaties** voor functies op $\bbR$ of $\bbZ$:
-
-* $(\map{\tau}_a f)(x) = f(x - a)$ of $(\map{\tau}_m f)_j = f_{j-m}$
-* Translaties vormen een Abelse groep: $(\bbR, +)$ of $(\bbZ, +)$\
-  $\map{\tau}_0 = \idmap$, $\map{\tau}_a\map{\tau}_b = \map{\tau}_b\map{\tau}_a = \map{\tau}_{a+b}$, $\map{\tau}_a\map{\tau}_{-a} = \idmap$
-* Voor functies op $\bbR/(L\bbZ)$ of $\bbZ/(N\bbZ) \cong \bbZ_N$: bijkomende voorwaarde:\
-  $\map{\tau}_L = \idmap$ of $\map{\tau}_N = \idmap$
-:::
-
-## Translatie-invariante operatoren {.scrollable}
-
-::: {.definitie}
-**Translatie-invariante operatoren**: $\map{A}\map{\tau} = \map{\tau}\map{A}$
-:::
-
-::: {.voorbeeld}
-Op functies op $\{0, \ldots, N-1\} \cong \bbZ_N$: circulante matrices
-:::
-
-* Op functies op $\bbR$ of $[0, L] \cong \bbR/(L\bbZ)$:
-
-  ::: {.voorbeeld}
-  Afgeleide operator $\map{D}$:
-  $$(\map{D}\map{\tau}_a f)(x) = \frac{\drm\ }{\drm x}f(x - a) = f'(x - a) = (\map{\tau}_a f')(x) = (\map{\tau}_a\map{D}f)(x)$$
-  :::
-
-  ::: {.voorbeeld}
-  Integraaloperator $\map{A}$: als integraalkern van de vorm $A(x, y) = a(x - y)$ is
-  $$(\map{A}f)(x) = \int A(x, y)f(y)\,\drm y = \int a(x - y)f(y)\,\drm y = (a \ast f)(x)$$
-  :::
-
-## Eigenfuncties van translaties {.scrollable}
-
-* $\commutator{\map{A}}{\map{\tau}_a} = \zeromap$ en alle $\commutator{\map{\tau}_a}{\map{\tau}_b} = \zeromap$ (Abelse groep)\
-  $\rightarrow$ hebben $\map{\tau}_a$ voor alle $a$ en $\map{A}$ gezamenlijke eigenfuncties? zijn ze gelijktijdig "diagonaliseerbaar"?
-* Eigenwaardevergelijking $(\map{\tau}_a f)(x) = f(x - a) = \lambda_a f(x)$:
-  * Zonder voorwaarde op de functieruimte: $f(x) = \exp(sx)$ en $\lambda_a = \exp(sa)$ voor alle $s \in \bbC$ (startpunt voor Laplacetransformatie: zie cursus Complexe Analyse)
-  * Op $[0, L] \cong \bbR/(L\bbZ)$: $\map{\tau}_L = \idmap \Longrightarrow \exp(sL) = 1 \Longrightarrow s = \irm\frac{2\pi}{L}k$ voor $k \in \bbZ$; de eigenfuncties $\exp\left(\irm\frac{2\pi}{L}kx\right)$ vormen een basis van $L^2([0, L])$
-  * Op $L^2(\bbR)$: $\exp(sx)$ is nooit normaliseerbaar; $\exp(\irm 2\pi\xi x - \epsilon\abs{x}) \in L^2(\bbR)$ (voor $\epsilon > 0$) zijn benaderende eigenvectoren (continu spectrum)
-
-## Eigenfuncties van translaties {.scrollable}
-
-* Eigenwaardevergelijking $(\map{\tau}_n f)_j = f_{j-n} = \lambda_n f_j$:
-  * Zonder voorwaarde op de rijruimte: $f_j = \exp(sj)$ en $\lambda_n = \exp(sn)$; $s$ en $s + \irm 2\pi k$ ($k \in \bbZ$) geven dezelfde $\lambda_n$, dus $\imag(s) \in (-\pi, +\pi]$; vaak $f_j = z^j$ met $z = \erm^s$: startpunt voor Z-transformatie
-  * Op $\bbZ_N$: $\map{\tau}_N = \idmap \Longrightarrow s = \irm\frac{2\pi}{N}k$ met $k \in \bbZ_N$
-  * Kwadratisch sommeerbare rijen: $s = \irm 2\pi\xi$ met $\xi \in [0, 1)$ (continu spectrum)
-
-::: {.opmerking}
-Pontryagin dualiteit:
-
-* Discreet versus continu in origineel domein: onbegrensd versus begrensd (compact) in Fourierdomein
-* Onbegrensd versus compact in origineel domein: continu versus discreet in Fourierdomein
-:::
-
-## Fouriertransformaties en translatie-invariante operatoren {.scrollable}
-
-We weten al: DFT diagonaliseert circulante matrices
-
-::: {.voorbeeld}
-Voor afgeleide-operator:
-$$\map{F}(\map{D}f)(\xi) = \map{F}(f')(\xi) = 2\pi\irm\xi\widehat{f}(\xi) = \map{M}_{2\pi\irm\xi}(\map{F}f)(\xi) \quad\Rightarrow\quad \map{F}\map{D}\map{F}^\dagger = \map{M}_{2\pi\irm\xi}$$
-:::
-
-::: {.voorbeeld}
-Voor translatie-invariante integraaloperator:
-$$\map{F}(\map{A}f)(\xi) = \map{F}(a \ast f)(\xi) = \widehat{a}(\xi)\widehat{f}(\xi) = \map{M}_{\widehat{a}(\xi)}(\map{F}f)(\xi) \quad\Rightarrow\quad \map{F}\map{A}\map{F}^\dagger = \map{M}_{\widehat{a}(\xi)}$$
-:::
-
-::: {.opmerking}
-Translatie-invariante differentiaaloperatoren EN integraaloperatoren worden door Fouriertransformatie omgezet in multiplicatie-operatoren ($\approx$ diagonaal) op het Fourierbeeld: eenvoudig te inverteren, bv. om een Greense functie te berekenen
-:::
