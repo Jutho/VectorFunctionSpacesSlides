@@ -263,8 +263,8 @@ window.Quarto = {
   <li><a href="#verval-van-de-fouriercoëfficiënten" id="toc-verval-van-de-fouriercoëfficiënten" class="nav-link" data-scroll-target="#verval-van-de-fouriercoëfficiënten">Verval van de Fouriercoëfficiënten</a></li>
   <li><a href="#gladheid-en-convergentiesnelheid" id="toc-gladheid-en-convergentiesnelheid" class="nav-link" data-scroll-target="#gladheid-en-convergentiesnelheid">Gladheid en convergentiesnelheid</a></li>
   <li><a href="#van-gladheid-naar-verval-van-hatf_k" id="toc-van-gladheid-naar-verval-van-hatf_k" class="nav-link" data-scroll-target="#van-gladheid-naar-verval-van-hatf_k">Van gladheid naar verval van <span class="math inline">\hat{f}_k</span></a></li>
-  <li><a href="#van-verval-naar-uniforme-convergentie" id="toc-van-verval-naar-uniforme-convergentie" class="nav-link" data-scroll-target="#van-verval-naar-uniforme-convergentie">Van verval naar uniforme convergentie</a></li>
   <li><a href="#gladheid-en-convergentiesnelheid-voorbeelden" id="toc-gladheid-en-convergentiesnelheid-voorbeelden" class="nav-link" data-scroll-target="#gladheid-en-convergentiesnelheid-voorbeelden">Gladheid en convergentiesnelheid: voorbeelden</a></li>
+  <li><a href="#verfijning-sobolevruimten" id="toc-verfijning-sobolevruimten" class="nav-link" data-scroll-target="#verfijning-sobolevruimten">Verfijning: Sobolevruimten</a></li>
   <li><a href="#toepassing-toonhoogte-en-klankkleur" id="toc-toepassing-toonhoogte-en-klankkleur" class="nav-link" data-scroll-target="#toepassing-toonhoogte-en-klankkleur">Toepassing: toonhoogte en klankkleur</a></li>
   <li><a href="#convoluties-en-producten" id="toc-convoluties-en-producten" class="nav-link" data-scroll-target="#convoluties-en-producten">Convoluties en producten</a></li>
   <li><a href="#stuksgewijze-continuïteit-en-gibbsfenomeen" id="toc-stuksgewijze-continuïteit-en-gibbsfenomeen" class="nav-link" data-scroll-target="#stuksgewijze-continuïteit-en-gibbsfenomeen">Stuksgewijze continuïteit en Gibbsfenomeen</a></li>
@@ -1108,73 +1108,92 @@ Voor <span class="math inline">{\left\lvert k\right\rvert} &gt; N</span> geeft P
 <p><span class="vfr-box-label"><strong>Opmerking 8.35.</strong></span> Bijkomende regulariteit van <span class="math inline">f</span> <span class="math inline">\Rightarrow</span> sneller dalende <span class="math inline">\hat{f}_k</span> <span class="math inline">\Rightarrow</span> sterkere convergentie, bv. uniform: zie verder</p>
 </div>
 </section>
-<section id="gladheid-en-convergentiesnelheid" class="level2 scrollable">
-<h2 class="scrollable anchored" data-anchor-id="gladheid-en-convergentiesnelheid">Gladheid en convergentiesnelheid</h2>
+<section id="gladheid-en-convergentiesnelheid" class="level2">
+<h2 class="anchored" data-anchor-id="gladheid-en-convergentiesnelheid">Gladheid en convergentiesnelheid</h2>
+<div style="font-size: 90%;">
 <ul>
-<li>Tot nu: <span class="math inline">f \in L^2([0,L])</span> <span class="math inline">\Rightarrow</span> <span class="math inline">f_n \to f</span> in 2-norm<br>
-Vraag: wanneer convergeert <span class="math inline">f_n</span> <strong>uniform</strong>, en hoe snel?</li>
-<li>Elke <span class="math inline">f_n</span> is continu en <span class="math inline">(C^0, {\left\lVert\cdot\right\rVert}_\infty)</span> is Banach: een uniforme limiet is continu<br>
-<span class="math inline">\Rightarrow</span> enkel mogelijk als <span class="math inline">f</span> continu is op de cirkel:</li>
+<li>Vraag: wanneer convergeert <span class="math inline">f_n \to f</span> <strong>uniform</strong>, en hoe snel?<br>
+Uniforme limiet van continue <span class="math inline">f_n</span> is continu <span class="math inline">\Rightarrow</span> enkel mogelijk als <span class="math inline">f</span> continu is op de cirkel</li>
 </ul>
 <div class="vfr-box vfr-definitie">
-<p><span class="vfr-box-label"><strong>Definitie 8.14.</strong></span> <span class="math inline">f \in C^0({\mathbb{T}}_L^1)</span> als <span class="math inline">f</span> continu is op <span class="math inline">(0,L)</span> en <span class="math inline">\lim_{y\to 0^+} f(y) = \lim_{y\to L^-} f(y)</span></p>
+<p><span class="vfr-box-label"><strong>Definitie 8.14.</strong></span> <span class="math inline">f</span> is <strong>continu op de cirkel</strong>, <span class="math inline">f \in C^0({\mathbb{T}}_L^1)</span>, als <span class="math inline">f</span> continu is op <span class="math inline">(0,L)</span> en <span class="math inline">\lim_{y\to 0^+} f(y) = \lim_{y\to L^-} f(y)</span></p>
 </div>
 <ul>
-<li>Continuïteit is nodig, maar niet voldoende; wel voldoende: een <strong>absoluut convergente</strong><br>
-Fourierreeks (Def 4.13), <span class="math inline">\sum_k {\left\lVert\hat{f}_k\varphi_k\right\rVert}_\infty = \frac{1}{\sqrt{L}}\sum_k{\left\lvert\hat{f}_k\right\rvert} &lt; \infty</span> (zie verder)</li>
-<li>Rode draad van wat volgt: <span class="math display">\boxed{\text{gladheid van } f \quad\Rightarrow\quad \text{verval van } \hat{f}_k \quad\Rightarrow\quad \text{(snelheid van) uniforme convergentie}}</span></li>
+<li>Nodig, maar niet voldoende. Wel voldoende: een <strong>absoluut convergente</strong> reeks (Def 4.13), d.w.z.<br>
+<span class="math inline">\sum_k {\left\lVert\hat{f}_k\varphi_k\right\rVert}_\infty = \frac{1}{\sqrt{L}}\sum_k{\left\lvert\hat{f}_k\right\rvert} &lt; \infty</span>, met staartschatting <span class="math display">\boxed{{\left\lVert f - f_n\right\rVert}_\infty \leq \frac{1}{\sqrt{L}}\sum_{{\left\lvert k\right\rvert} &gt; n}{\left\lvert\hat{f}_k\right\rvert}}</span></li>
+<li>Bv. <span class="math inline">{\left\lvert\hat{f}_k\right\rvert} \leq C/{\left\lvert k\right\rvert}^\alpha</span> met <span class="math inline">\alpha &gt; 1</span>: <span class="math inline">{\left\lVert f - f_n\right\rVert}_\infty \leq \frac{2C}{\sqrt{L}(\alpha - 1)}\frac{1}{n^{\alpha - 1}}</span> (som <span class="math inline">\leq</span> integraal)<br>
+<span class="math inline">\rightarrow</span> elke extra macht <span class="math inline">1/{\left\lvert k\right\rvert}</span> in het verval: extra factor <span class="math inline">1/n</span> in de fout</li>
 </ul>
+</div>
 </section>
-<section id="van-gladheid-naar-verval-van-hatf_k" class="level2 scrollable">
-<h2 class="scrollable anchored" data-anchor-id="van-gladheid-naar-verval-van-hatf_k">Van gladheid naar verval van <span class="math inline">\hat{f}_k</span></h2>
+<section id="van-gladheid-naar-verval-van-hatf_k" class="level2">
+<h2 class="anchored" data-anchor-id="van-gladheid-naar-verval-van-hatf_k">Van gladheid naar verval van <span class="math inline">\hat{f}_k</span></h2>
 <div class="vfr-box vfr-propositie">
 <p><span class="vfr-box-label"><strong>Propositie 8.22.</strong></span> <span class="math inline">f \in C^p({\mathbb{T}}_L^1)</span>: <span class="math inline">h(x) = f^{(p)}(x) \implies \hat{h}_k = \left({\mathrm{i}}\frac{2\pi}{L} k\right)^p\hat{f}_k</span> (partiële integratie)</p>
 </div>
 <ul>
-<li>Plancherel voor <span class="math inline">f^{(p)}</span>: <span class="math inline">\left(\frac{2\pi}{L}\right)^{2p}\sum_{k\in{\mathbb{Z}}}{\left\lvert k\right\rvert}^{2p}{\left\lvert\hat{f}_k\right\rvert}^2 = {\left\lVert f^{(p)}\right\rVert}_2^2 &lt; \infty</span><br>
-<span class="math inline">\rightarrow</span> de gladheid van <span class="math inline">f</span> zit in het verval van <span class="math inline">\hat{f}_k</span>:</li>
+<li>Riemann-Lebesgue (Lemma 8.20) voor <span class="math inline">h = f^{(p)}</span>: <span class="math inline">{\left\lvert k\right\rvert}^p{\left\lvert\hat{f}_k\right\rvert} \propto {\left\lvert\hat{h}_k\right\rvert} \to 0</span>, dus <span class="math inline">\hat{f}_k</span> daalt sneller dan <span class="math inline">1/{\left\lvert k\right\rvert}^p</span></li>
+<li>Vuistregel: is <span class="math inline">f^{(m)}</span> de eerste afgeleide met sprongen, dan geeft nog één partiële integratie randtermen <span class="math inline">\propto 1/k^{m+1}</span>: <span class="math display">\boxed{{\left\lvert\hat{f}_k\right\rvert} \sim \frac{1}{{\left\lvert k\right\rvert}^{m+1}} \quad\Rightarrow\quad {\left\lVert f - f_n\right\rVert}_\infty = \mathcal{O}\left(\frac{1}{n^m}\right)} \quad (m \geq 1)</span></li>
 </ul>
-<div class="vfr-box vfr-definitie">
-<p><span class="vfr-box-label"><strong>Definitie 8.15.</strong></span> <strong>Sobolevruimte</strong> voor <span class="math inline">p \in {\mathbb{R}}_{\geq 0}</span>: <span class="math display">H^p([0,L]) = \left\{f \in L^2([0,L]) \;\middle|\; \sum_{k\in{\mathbb{Z}}}{\left\lvert k\right\rvert}^{2p}{\left\lvert\hat{f}_k\right\rvert}^2 &lt; \infty\right\}</span></p>
-</div>
-<div class="vfr-box vfr-opmerking">
-<p><span class="vfr-box-label"><strong>Opmerking 8.36.</strong></span> <span class="math inline">f \in H^p</span>: <span class="math inline">\hat{f}_k</span> daalt sneller dan <span class="math inline">1/{\left\lvert k\right\rvert}^p</span>; bij machtsverval <span class="math inline">{\left\lvert\hat{f}_k\right\rvert} \sim c/{\left\lvert k\right\rvert}^\alpha</span> geldt <span class="math inline">\alpha &gt; p + 1/2</span></p>
-</div>
-</section>
-<section id="van-verval-naar-uniforme-convergentie" class="level2 scrollable">
-<h2 class="scrollable anchored" data-anchor-id="van-verval-naar-uniforme-convergentie">Van verval naar uniforme convergentie</h2>
-<ul>
-<li>Kern: <span class="math inline">{\left\lVert f_n - f_m\right\rVert}_\infty \leq \frac{1}{\sqrt{L}}\sum_{n &lt; {\left\lvert k\right\rvert} \leq m}{\left\lvert\hat{f}_k\right\rvert}</span>: absoluut convergent <span class="math inline">\Rightarrow</span> Cauchyrij in <span class="math inline">{\left\lVert\cdot\right\rVert}_\infty</span></li>
-</ul>
-<div class="vfr-box vfr-propositie">
-<p><span class="vfr-box-label"><strong>Propositie 8.23.</strong></span> Voor <span class="math inline">f \in H^p([0,L])</span> met <span class="math inline">p &gt; 1/2</span> convergeert <span class="math inline">f_n</span> uniform naar <span class="math inline">f</span>, met <span class="math display">\boxed{{\left\lVert f_n - f\right\rVert}_\infty \leq \frac{C_p}{n^{p - 1/2}}\left[\sum_{k\in{\mathbb{Z}}}{\left\lvert k\right\rvert}^{2p}{\left\lvert\hat{f}_k\right\rvert}^2\right]^{1/2}, \quad C_p = \sqrt{\frac{2}{L(2p - 1)}}}</span></p>
-</div>
-<div class="vfr-box vfr-bewijs">
-<p><span class="vfr-box-label"><strong>Bewijs.</strong></span> Cauchy-Schwarz op <span class="math inline">{\left\lvert\hat{f}_k\right\rvert} = {\left\lvert k\right\rvert}^{-p}\cdot{\left\lvert k\right\rvert}^p{\left\lvert\hat{f}_k\right\rvert}</span>; <span class="math inline">\sum{\left\lvert k\right\rvert}^{-2p} &lt; \infty</span> vereist <span class="math inline">p &gt; 1/2</span></p>
-</div>
-<div class="vfr-box vfr-opmerking">
-<p><span class="vfr-box-label"><strong>Opmerking 8.37.</strong></span> <span class="math inline">H^0 = L^2</span>; <span class="math inline">H^q \subseteq H^p</span> voor <span class="math inline">q \geq p</span></p>
-</div>
-<div class="vfr-box vfr-opmerking">
-<p><span class="vfr-box-label"><strong>Opmerking 8.38.</strong></span> <span class="math inline">H^{1/2 + \epsilon} \subseteq C^0({\mathbb{T}}_L^1) \subseteq H^0</span>: bv. <span class="math inline">f \in C^1({\mathbb{T}}_L^1)</span> heeft uniform convergerende Fourierreeks</p>
-</div>
-<div class="vfr-box vfr-opmerking">
-<p><span class="vfr-box-label"><strong>Opmerking 8.39.</strong></span> Algemener <span class="math inline">H^{p + 1/2 + \epsilon} \subseteq C^p({\mathbb{T}}_L^1) \subseteq H^p</span></p>
-</div>
 </section>
 <section id="gladheid-en-convergentiesnelheid-voorbeelden" class="level2">
 <h2 class="anchored" data-anchor-id="gladheid-en-convergentiesnelheid-voorbeelden">Gladheid en convergentiesnelheid: voorbeelden</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/fig-fourier-decay.svg" class="quarto-figure quarto-figure-center figure-img" height="205"></p>
+<p><img src="figures/fig-fourier-decay.svg" class="quarto-figure quarto-figure-center figure-img" height="250"></p>
 </figure>
 </div>
 <ul>
-<li>Stap (discontinu): <span class="math inline">{\left\lvert\hat{f}_k\right\rvert} \sim 1/k</span>, geen uniforme convergentie</li>
-<li>Rood is (op een factor na) de afgeleide van groen, en groen die van paars<br>
-<span class="math inline">\rightarrow</span> elke bijkomende orde continue afgeleiden: een extra factor <span class="math inline">1/{\left\lvert k\right\rvert}</span> in <span class="math inline">{\left\lvert\hat{f}_k\right\rvert}</span> en <span class="math inline">1/n</span> in <span class="math inline">{\left\lVert f - f_n\right\rVert}_\infty</span></li>
+<li>Stap (<span class="math inline">m = 0</span>): <span class="math inline">{\left\lvert\hat{f}_k\right\rvert} \sim 1/k</span>, geen uniforme convergentie</li>
+<li>Driehoek (<span class="math inline">m = 1</span>): <span class="math inline">1/k^2</span> en <span class="math inline">\mathcal{O}(1/n)</span>; stuksgewijs kwadratisch (<span class="math inline">m = 2</span>): <span class="math inline">1/k^3</span> en <span class="math inline">\mathcal{O}(1/n^2)</span><br>
+<span class="math inline">\rightarrow</span> rood is (op een factor na) de afgeleide van groen, en groen die van paars</li>
 <li>Analytische functie (blauw): exponentieel verval (zonder bewijs)</li>
 </ul>
+</section>
+<section id="verfijning-sobolevruimten" class="level2">
+<h2 class="anchored" data-anchor-id="verfijning-sobolevruimten">Verfijning: Sobolevruimten</h2>
+<div style="font-size: 85%;">
+<ul>
+<li><span class="math inline">f \in C^1</span> geeft enkel <span class="math inline">\hat{f}_k = o(1/{\left\lvert k\right\rvert})</span>: niet genoeg voor <span class="math inline">\ell^1</span>. Sterker: Plancherel voor <span class="math inline">f^{(p)}</span> geeft <span class="math inline">\sum_k {\left\lvert k\right\rvert}^{2p}{\left\lvert\hat{f}_k\right\rvert}^2 &lt; \infty</span></li>
+</ul>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="vfr-box vfr-definitie">
+<p><span class="vfr-box-label"><strong>Definitie 8.15.</strong></span> <strong>Sobolevruimte</strong> voor <span class="math inline">p \in {\mathbb{R}}_{\geq 0}</span>: <span class="math inline">H^p([0,L]) = \left\{f \in L^2([0,L]) \;\middle|\; \sum_{k\in{\mathbb{Z}}}{\left\lvert k\right\rvert}^{2p}{\left\lvert\hat{f}_k\right\rvert}^2 &lt; \infty\right\}</span></p>
+</div>
+</div><div class="column" style="width:45%;">
+<div class="vfr-box vfr-opmerking">
+<p><span class="vfr-box-label"><strong>Opmerking 8.36.</strong></span> <span class="math inline">f \in H^p</span>: <span class="math inline">\hat{f}_k</span> daalt sneller dan <span class="math inline">1/{\left\lvert k\right\rvert}^p</span>; bij machtsverval <span class="math inline">{\left\lvert\hat{f}_k\right\rvert} \sim c/{\left\lvert k\right\rvert}^\alpha</span> geldt <span class="math inline">\alpha &gt; p + 1/2</span></p>
+</div>
+</div>
+</div>
+<div class="columns">
+<div class="column" style="width:65%;">
+<div class="vfr-box vfr-propositie">
+<p><span class="vfr-box-label"><strong>Propositie 8.23.</strong></span> Voor <span class="math inline">f \in H^p([0,L])</span> met <span class="math inline">p &gt; 1/2</span> convergeert <span class="math inline">f_n</span> uniform naar <span class="math inline">f</span>, met <span class="math display">\boxed{{\left\lVert f_n - f\right\rVert}_\infty \leq \frac{C_p}{n^{p - 1/2}}\left[\sum_{k\in{\mathbb{Z}}}{\left\lvert k\right\rvert}^{2p}{\left\lvert\hat{f}_k\right\rvert}^2\right]^{1/2}, \quad C_p = \sqrt{\frac{2}{L(2p - 1)}}}</span></p>
+</div>
+</div><div class="column" style="width:35%;">
+<div class="vfr-box vfr-bewijs">
+<p><span class="vfr-box-label"><strong>Bewijs.</strong></span> Cauchy-Schwarz op <span class="math inline">{\left\lvert\hat{f}_k\right\rvert} = {\left\lvert k\right\rvert}^{-p}\cdot{\left\lvert k\right\rvert}^p{\left\lvert\hat{f}_k\right\rvert}</span> in de staartschatting (<span class="math inline">p &gt; 1/2</span> nodig)</p>
+</div>
+</div>
+</div>
+<div class="columns">
+<div class="column" style="width:30%;">
+<div class="vfr-box vfr-opmerking">
+<p><span class="vfr-box-label"><strong>Opmerking 8.37.</strong></span> <span class="math inline">H^0 = L^2</span>; <span class="math inline">H^q \subseteq H^p</span> voor <span class="math inline">q \geq p</span></p>
+</div>
+</div><div class="column" style="width:40%;">
+<div class="vfr-box vfr-opmerking">
+<p><span class="vfr-box-label"><strong>Opmerking 8.38.</strong></span> <span class="math inline">H^{1/2 + \epsilon} \subseteq C^0({\mathbb{T}}_L^1) \subseteq H^0</span>: bv. <span class="math inline">f \in C^1</span> convergeert uniform, als <span class="math inline">\mathcal{O}(1/\sqrt{n})</span></p>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="vfr-box vfr-opmerking">
+<p><span class="vfr-box-label"><strong>Opmerking 8.39.</strong></span> Algemener <span class="math inline">H^{p + 1/2 + \epsilon} \subseteq C^p({\mathbb{T}}_L^1) \subseteq H^p</span></p>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="toepassing-toonhoogte-en-klankkleur" class="level2">
 <h2 class="anchored" data-anchor-id="toepassing-toonhoogte-en-klankkleur">Toepassing: toonhoogte en klankkleur</h2>
@@ -1512,16 +1531,21 @@ Toegevoegde: <span class="math inline">\mathop{\mathrm{\mathcal{D}}}_{{\hat{P}}_
 </section>
 <section id="voorbeeld-momentumoperator-op-l2ab-2" class="level2">
 <h2 class="anchored" data-anchor-id="voorbeeld-momentumoperator-op-l2ab-2">Voorbeeld: momentumoperator op <span class="math inline">L^2([a,b])</span></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
 <div class="vfr-box vfr-voorbeeld">
 <p><span class="vfr-box-label"><strong>Voorbeeld 8.11.</strong></span> Eigenwaarden en eigenvectoren:</p>
 <p><span class="math inline">{\hat{P}}_1</span>: <span class="math inline">{\mathrm{e}}^{{\mathrm{i}}\lambda x}</span> is eigenvector voor elke <span class="math inline">\lambda \in {\mathbb{C}}</span></p>
 <p><span class="math inline">{\hat{P}}_2</span>: geen eigenwaarden</p>
-<p><span class="math inline">{\hat{P}}_3^{(\theta)}</span> op <span class="math inline">[0,L]</span>: <span class="math inline">\varphi_k(x) = \frac{1}{\sqrt{L}}{\mathrm{e}}^{{\mathrm{i}}\frac{2\pi}{L}\left(k + \frac{\theta}{2\pi}\right)x}</span>, eigenwaarden <span class="math inline">\lambda_k = \frac{2\pi}{L}\left(k + \frac{\theta}{2\pi}\right)</span></p>
+<p><span class="math inline">{\hat{P}}_3^{(\theta)}</span> op <span class="math inline">[0,L]</span>: <span class="math display">\varphi_k(x) = \frac{1}{\sqrt{L}}{\mathrm{e}}^{{\mathrm{i}}\frac{2\pi}{L}\left(k + \frac{\theta}{2\pi}\right)x}</span> met eigenwaarden <span class="math display">\lambda_k = \frac{2\pi}{L}\left(k + \frac{\theta}{2\pi}\right)</span></p>
 </div>
+</div><div class="column" style="width:60%;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/fig-momentum-domains.svg" class="quarto-figure quarto-figure-center figure-img" height="215"></p>
+<p><img src="figures/fig-momentum-domains.svg" class="quarto-figure quarto-figure-center figure-img" height="330"></p>
 </figure>
+</div>
+</div>
 </div>
 </section>
 <section id="positie--en-momentumoperator-op-l2mathbbr" class="level2 scrollable">
@@ -1537,7 +1561,7 @@ Op <span class="math inline">L^2({\mathbb{R}})</span>: symmetrisch op elk domein
 </section>
 <section id="spectraaltheorie" class="level1">
 <h1>Spectraaltheorie</h1>
-<p>(bewijzen zijn technisch en niet belangrijk; voorbeelden zijn instructief en belangrijk)</p>
+<p>(bewijzen zijn technisch en niet te kennen, voorbeelden zijn instructief en relevant)</p>
 <section id="eigenwaarden-en-eigenvectoren" class="level2 scrollable">
 <h2 class="scrollable anchored" data-anchor-id="eigenwaarden-en-eigenvectoren">Eigenwaarden en eigenvectoren</h2>
 <ul>
