@@ -290,14 +290,6 @@ window.Quarto = {
   <li><a href="#sampling-en-shannon-nyquisttheorema-3" id="toc-sampling-en-shannon-nyquisttheorema-3" class="nav-link" data-scroll-target="#sampling-en-shannon-nyquisttheorema-3">Sampling en Shannon-Nyquisttheorema</a></li>
   <li><a href="#sampling-aliasing-en-moirépatronen" id="toc-sampling-aliasing-en-moirépatronen" class="nav-link" data-scroll-target="#sampling-aliasing-en-moirépatronen">Sampling: aliasing en moirépatronen</a></li>
   </ul></li>
-  <li><a href="#translaties-en-homogeniteit" id="toc-translaties-en-homogeniteit" class="nav-link" data-scroll-target="#translaties-en-homogeniteit">Translaties en homogeniteit</a>
-  <ul class="collapse">
-  <li><a href="#translaties" id="toc-translaties" class="nav-link" data-scroll-target="#translaties">Translaties</a></li>
-  <li><a href="#translatie-invariante-operatoren" id="toc-translatie-invariante-operatoren" class="nav-link" data-scroll-target="#translatie-invariante-operatoren">Translatie-invariante operatoren</a></li>
-  <li><a href="#eigenfuncties-van-translaties" id="toc-eigenfuncties-van-translaties" class="nav-link" data-scroll-target="#eigenfuncties-van-translaties">Eigenfuncties van translaties</a></li>
-  <li><a href="#eigenfuncties-van-translaties-1" id="toc-eigenfuncties-van-translaties-1" class="nav-link" data-scroll-target="#eigenfuncties-van-translaties-1">Eigenfuncties van translaties</a></li>
-  <li><a href="#fouriertransformaties-en-translatie-invariante-operatoren" id="toc-fouriertransformaties-en-translatie-invariante-operatoren" class="nav-link" data-scroll-target="#fouriertransformaties-en-translatie-invariante-operatoren">Fouriertransformaties en translatie-invariante operatoren</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
@@ -372,10 +364,6 @@ window.Quarto = {
 <ul>
 <li>DFT, Fourierreeks, Fouriertransformatie en discrete-tijd-Fouriertransformatie</li>
 <li>Sampling: Shannon-Nyquisttheorema, aliasing en moirépatronen</li>
-</ul></li>
-<li>Translaties en homogeniteit (niet te kennen)
-<ul>
-<li>Fouriertransformaties diagonaliseren translatie-invariante operatoren</li>
 </ul></li>
 </ul>
 </section>
@@ -495,13 +483,10 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="fouriertransformatie-voorbeelden-3">Fouriertransformatie: voorbeelden</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/fig-fourier-pairs.svg" class="quarto-figure quarto-figure-center figure-img" height="300"></p>
+<p><img src="figures/fig-fourier-pairs.svg" class="quarto-figure quarto-figure-center figure-img" height="460"></p>
 </figure>
 </div>
-<ul>
-<li>Boxfunctie <span class="math inline">\leftrightarrow</span> <span class="math inline">\mathop{\mathrm{sinc}}</span> (Voorbeeld 9.3), Gaussische functie <span class="math inline">\leftrightarrow</span> Gaussische functie (Voorbeeld 9.2)</li>
-<li>Halveer de breedte van <span class="math inline">f</span> <span class="math inline">\Rightarrow</span> breedte van <span class="math inline">\widehat{f}</span> verdubbelt (schaaleigenschap, Propositie 9.2)</li>
-</ul>
+<p>Halveer de breedte van <span class="math inline">f</span> <span class="math inline">\Rightarrow</span> breedte van <span class="math inline">\widehat{f}</span> verdubbelt (schaaleigenschap, Propositie 9.2)</p>
 </section>
 <section id="fouriertransformatie-eigenschappen" class="level2 scrollable">
 <h2 class="scrollable anchored" data-anchor-id="fouriertransformatie-eigenschappen">Fouriertransformatie: eigenschappen</h2>
@@ -1291,9 +1276,9 @@ u(t) = ({\hat{A}}\varphi)(t) &amp;= \int_{-\infty}^{+\infty}\varphi(s)({\hat{A}}
 </section>
 <section id="types-fouriertransformaties-1" class="level2">
 <h2 class="anchored" data-anchor-id="types-fouriertransformaties-1">Types Fouriertransformaties</h2>
-<p>We kunnen ook een Fouriertransformatie definiëren voor functies <span class="math inline">f</span> met domein</p>
+<p>We kunnen ook een Fouriertransformatie definiëren voor functies <span class="math inline">f</span> met domein <span class="math inline">{\mathbb{Z}}</span></p>
 <div class="vfr-box vfr-definitie">
-<p><span class="vfr-box-label"><strong>Definitie 9.25.</strong></span> <span class="math inline">{\mathbb{Z}}</span>: <strong>discrete “tijd” Fouriertransformatie</strong> (DTFT): <span class="math display">\boxed{\widehat{f}(\xi) = \sum_{j\in{\mathbb{Z}}}f_j{\mathrm{e}}^{-{\mathrm{i}}2\pi\xi j} \quad\leftrightarrow\quad f_j = \int_0^1\widehat{f}(\xi){\mathrm{e}}^{+{\mathrm{i}}2\pi\xi j}\,{\mathrm{d}}\xi}</span> met frequentie <span class="math inline">\xi \in [0,1]</span> of, meer gebruikelijk, met hoekfrequentie <span class="math inline">\omega \in [-\pi, +\pi]</span> <span class="math display">\boxed{\widehat{f}(\omega) = \frac{1}{\sqrt{2\pi}}\sum_{j\in{\mathbb{Z}}}f_j{\mathrm{e}}^{-{\mathrm{i}}\omega j} \quad\leftrightarrow\quad f_j = \frac{1}{\sqrt{2\pi}}\int_0^{2\pi}\widehat{f}(\omega){\mathrm{e}}^{+{\mathrm{i}}\omega j}\,{\mathrm{d}}\omega}</span></p>
+<p><span class="vfr-box-label"><strong>Definitie 9.25.</strong></span> <strong>Discrete “tijd” Fouriertransformatie</strong> (DTFT): <span class="math display">\boxed{\widehat{f}(\xi) = \sum_{j\in{\mathbb{Z}}}f_j{\mathrm{e}}^{-{\mathrm{i}}2\pi\xi j} \quad\leftrightarrow\quad f_j = \int_0^1\widehat{f}(\xi){\mathrm{e}}^{+{\mathrm{i}}2\pi\xi j}\,{\mathrm{d}}\xi}</span> met frequentie <span class="math inline">\xi \in [0,1]</span> of, meer gebruikelijk, met hoekfrequentie <span class="math inline">\omega \in [-\pi, +\pi]</span> <span class="math display">\boxed{\widehat{f}(\omega) = \frac{1}{\sqrt{2\pi}}\sum_{j\in{\mathbb{Z}}}f_j{\mathrm{e}}^{-{\mathrm{i}}\omega j} \quad\leftrightarrow\quad f_j = \frac{1}{\sqrt{2\pi}}\int_0^{2\pi}\widehat{f}(\omega){\mathrm{e}}^{+{\mathrm{i}}\omega j}\,{\mathrm{d}}\omega}</span></p>
 </div>
 <div class="vfr-box vfr-opmerking">
 <p><span class="vfr-box-label"><strong>Opmerking 9.48.</strong></span> Convergentie van DTFT is volledig analoog aan Fourierreeks (beide zijn gerelateerd via omwisselen interpretatie van origineel en Fourierbeeld)</p>
@@ -1427,85 +1412,6 @@ u(t) = ({\hat{A}}\varphi)(t) &amp;= \int_{-\infty}^{+\infty}\varphi(s)({\hat{A}}
 </ol></li>
 <li>(b), (c) concentrische ringen met frequentie die naar buiten toe stijgt; grof gesampled ontstaan valse ringpatronen (moiré)</li>
 </ul>
-</section>
-</section>
-<section id="translaties-en-homogeniteit" class="level1">
-<h1>Translaties en homogeniteit</h1>
-<p>(niet te kennen: enkel in de advanced versie van de nota’s)</p>
-<section id="translaties" class="level2">
-<h2 class="anchored" data-anchor-id="translaties">Translaties</h2>
-<div class="vfr-box vfr-definitie">
-<p><span class="vfr-box-label"><strong>Definitie.</strong></span> <strong>Translaties</strong> voor functies op <span class="math inline">{\mathbb{R}}</span> of <span class="math inline">{\mathbb{Z}}</span>:</p>
-<ul>
-<li><span class="math inline">({\hat{\tau}}_a f)(x) = f(x - a)</span> of <span class="math inline">({\hat{\tau}}_m f)_j = f_{j-m}</span></li>
-<li>Translaties vormen een Abelse groep: <span class="math inline">({\mathbb{R}}, +)</span> of <span class="math inline">({\mathbb{Z}}, +)</span><br>
-<span class="math inline">{\hat{\tau}}_0 = {\hat{1}}</span>, <span class="math inline">{\hat{\tau}}_a{\hat{\tau}}_b = {\hat{\tau}}_b{\hat{\tau}}_a = {\hat{\tau}}_{a+b}</span>, <span class="math inline">{\hat{\tau}}_a{\hat{\tau}}_{-a} = {\hat{1}}</span></li>
-<li>Voor functies op <span class="math inline">{\mathbb{R}}/(L{\mathbb{Z}})</span> of <span class="math inline">{\mathbb{Z}}/(N{\mathbb{Z}}) \cong {\mathbb{Z}}_N</span>: bijkomende voorwaarde:<br>
-<span class="math inline">{\hat{\tau}}_L = {\hat{1}}</span> of <span class="math inline">{\hat{\tau}}_N = {\hat{1}}</span></li>
-</ul>
-</div>
-</section>
-<section id="translatie-invariante-operatoren" class="level2 scrollable">
-<h2 class="scrollable anchored" data-anchor-id="translatie-invariante-operatoren">Translatie-invariante operatoren</h2>
-<div class="vfr-box vfr-definitie">
-<p><span class="vfr-box-label"><strong>Definitie.</strong></span> <strong>Translatie-invariante operatoren</strong>: <span class="math inline">{\hat{A}}{\hat{\tau}} = {\hat{\tau}}{\hat{A}}</span></p>
-</div>
-<div class="vfr-box vfr-voorbeeld">
-<p><span class="vfr-box-label"><strong>Voorbeeld.</strong></span> Op functies op <span class="math inline">\{0, \ldots, N-1\} \cong {\mathbb{Z}}_N</span>: circulante matrices</p>
-</div>
-<ul>
-<li><p>Op functies op <span class="math inline">{\mathbb{R}}</span> of <span class="math inline">[0, L] \cong {\mathbb{R}}/(L{\mathbb{Z}})</span>:</p>
-<div class="vfr-box vfr-voorbeeld">
-<p><span class="vfr-box-label"><strong>Voorbeeld.</strong></span> Afgeleide operator <span class="math inline">{\hat{D}}</span>: <span class="math display">({\hat{D}}{\hat{\tau}}_a f)(x) = \frac{{\mathrm{d}}\ }{{\mathrm{d}}x}f(x - a) = f'(x - a) = ({\hat{\tau}}_a f')(x) = ({\hat{\tau}}_a{\hat{D}}f)(x)</span></p>
-</div>
-<div class="vfr-box vfr-voorbeeld">
-<p><span class="vfr-box-label"><strong>Voorbeeld.</strong></span> Integraaloperator <span class="math inline">{\hat{A}}</span>: als integraalkern van de vorm <span class="math inline">A(x, y) = a(x - y)</span> is <span class="math display">({\hat{A}}f)(x) = \int A(x, y)f(y)\,{\mathrm{d}}y = \int a(x - y)f(y)\,{\mathrm{d}}y = (a \ast f)(x)</span></p>
-</div></li>
-</ul>
-</section>
-<section id="eigenfuncties-van-translaties" class="level2 scrollable">
-<h2 class="scrollable anchored" data-anchor-id="eigenfuncties-van-translaties">Eigenfuncties van translaties</h2>
-<ul>
-<li><span class="math inline">{\left[{\hat{A}},{\hat{\tau}}_a\right]} = {\hat{0}}</span> en alle <span class="math inline">{\left[{\hat{\tau}}_a,{\hat{\tau}}_b\right]} = {\hat{0}}</span> (Abelse groep)<br>
-<span class="math inline">\rightarrow</span> hebben <span class="math inline">{\hat{\tau}}_a</span> voor alle <span class="math inline">a</span> en <span class="math inline">{\hat{A}}</span> gezamenlijke eigenfuncties? zijn ze gelijktijdig “diagonaliseerbaar”?</li>
-<li>Eigenwaardevergelijking <span class="math inline">({\hat{\tau}}_a f)(x) = f(x - a) = \lambda_a f(x)</span>:
-<ul>
-<li>Zonder voorwaarde op de functieruimte: <span class="math inline">f(x) = \exp(sx)</span> en <span class="math inline">\lambda_a = \exp(sa)</span> voor alle <span class="math inline">s \in {\mathbb{C}}</span> (startpunt voor Laplacetransformatie: zie cursus Complexe Analyse)</li>
-<li>Op <span class="math inline">[0, L] \cong {\mathbb{R}}/(L{\mathbb{Z}})</span>: <span class="math inline">{\hat{\tau}}_L = {\hat{1}}\Longrightarrow \exp(sL) = 1 \Longrightarrow s = {\mathrm{i}}\frac{2\pi}{L}k</span> voor <span class="math inline">k \in {\mathbb{Z}}</span>; de eigenfuncties <span class="math inline">\exp\left({\mathrm{i}}\frac{2\pi}{L}kx\right)</span> vormen een basis van <span class="math inline">L^2([0, L])</span></li>
-<li>Op <span class="math inline">L^2({\mathbb{R}})</span>: <span class="math inline">\exp(sx)</span> is nooit normaliseerbaar; <span class="math inline">\exp({\mathrm{i}}2\pi\xi x - \epsilon{\left\lvert x\right\rvert}) \in L^2({\mathbb{R}})</span> (voor <span class="math inline">\epsilon &gt; 0</span>) zijn benaderende eigenvectoren (continu spectrum)</li>
-</ul></li>
-</ul>
-</section>
-<section id="eigenfuncties-van-translaties-1" class="level2 scrollable">
-<h2 class="scrollable anchored" data-anchor-id="eigenfuncties-van-translaties-1">Eigenfuncties van translaties</h2>
-<ul>
-<li>Eigenwaardevergelijking <span class="math inline">({\hat{\tau}}_n f)_j = f_{j-n} = \lambda_n f_j</span>:
-<ul>
-<li>Zonder voorwaarde op de rijruimte: <span class="math inline">f_j = \exp(sj)</span> en <span class="math inline">\lambda_n = \exp(sn)</span>; <span class="math inline">s</span> en <span class="math inline">s + {\mathrm{i}}2\pi k</span> (<span class="math inline">k \in {\mathbb{Z}}</span>) geven dezelfde <span class="math inline">\lambda_n</span>, dus <span class="math inline">\mathop{\mathrm{Im}}(s) \in (-\pi, +\pi]</span>; vaak <span class="math inline">f_j = z^j</span> met <span class="math inline">z = {\mathrm{e}}^s</span>: startpunt voor Z-transformatie</li>
-<li>Op <span class="math inline">{\mathbb{Z}}_N</span>: <span class="math inline">{\hat{\tau}}_N = {\hat{1}}\Longrightarrow s = {\mathrm{i}}\frac{2\pi}{N}k</span> met <span class="math inline">k \in {\mathbb{Z}}_N</span></li>
-<li>Kwadratisch sommeerbare rijen: <span class="math inline">s = {\mathrm{i}}2\pi\xi</span> met <span class="math inline">\xi \in [0, 1)</span> (continu spectrum)</li>
-</ul></li>
-</ul>
-<div class="vfr-box vfr-opmerking">
-<p><span class="vfr-box-label"><strong>Opmerking.</strong></span> Pontryagin dualiteit:</p>
-<ul>
-<li>Discreet versus continu in origineel domein: onbegrensd versus begrensd (compact) in Fourierdomein</li>
-<li>Onbegrensd versus compact in origineel domein: continu versus discreet in Fourierdomein</li>
-</ul>
-</div>
-</section>
-<section id="fouriertransformaties-en-translatie-invariante-operatoren" class="level2 scrollable">
-<h2 class="scrollable anchored" data-anchor-id="fouriertransformaties-en-translatie-invariante-operatoren">Fouriertransformaties en translatie-invariante operatoren</h2>
-<p>We weten al: DFT diagonaliseert circulante matrices</p>
-<div class="vfr-box vfr-voorbeeld">
-<p><span class="vfr-box-label"><strong>Voorbeeld.</strong></span> Voor afgeleide-operator: <span class="math display">{\hat{F}}({\hat{D}}f)(\xi) = {\hat{F}}(f')(\xi) = 2\pi{\mathrm{i}}\xi\widehat{f}(\xi) = {\hat{M}}_{2\pi{\mathrm{i}}\xi}({\hat{F}}f)(\xi) \quad\Rightarrow\quad {\hat{F}}{\hat{D}}{\hat{F}}^\dagger = {\hat{M}}_{2\pi{\mathrm{i}}\xi}</span></p>
-</div>
-<div class="vfr-box vfr-voorbeeld">
-<p><span class="vfr-box-label"><strong>Voorbeeld.</strong></span> Voor translatie-invariante integraaloperator: <span class="math display">{\hat{F}}({\hat{A}}f)(\xi) = {\hat{F}}(a \ast f)(\xi) = \widehat{a}(\xi)\widehat{f}(\xi) = {\hat{M}}_{\widehat{a}(\xi)}({\hat{F}}f)(\xi) \quad\Rightarrow\quad {\hat{F}}{\hat{A}}{\hat{F}}^\dagger = {\hat{M}}_{\widehat{a}(\xi)}</span></p>
-</div>
-<div class="vfr-box vfr-opmerking">
-<p><span class="vfr-box-label"><strong>Opmerking.</strong></span> Translatie-invariante differentiaaloperatoren EN integraaloperatoren worden door Fouriertransformatie omgezet in multiplicatie-operatoren (<span class="math inline">\approx</span> diagonaal) op het Fourierbeeld: eenvoudig te inverteren, bv. om een Greense functie te berekenen</p>
-</div>
 
 
 </section>
